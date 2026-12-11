@@ -173,6 +173,7 @@ class ABOReportParser(CallingMixin, ReconcileMixin, ReportMixin):
         self.nanoplot_dir = nanoplot_dir      # optional folder of NanoPlot output (NanoStats.txt)
         self._fired_markers = []
         self._absent_markers = []
+        self._lowcov_markers = []
         self._fired_pct = {}                  # marker id -> alt % of the call that fired it
         self.sample_metrics = {}             # (sample_name, int barcode) -> Typing-sheet metrics
         self.replicate_stats = {"groups": 0, "discordant_genotype": 0, "discordant_a2": 0}

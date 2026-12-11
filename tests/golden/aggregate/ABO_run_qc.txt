@@ -6,17 +6,21 @@ Panel source: nf-core/abotyper legacy panel (v1.2.0) + ISBT ABO allele table v9
 ISBT ABO allele table: v9 (blooddatabase.isbtweb.org/system/ABO)
 ISBT table checked: 2026-10-16
 ISBT table release date: not stated in the table file; set from the ISBT database release notes
-Samples: 10   flagged REVIEW: 2 (20.0%)
+Samples: 14   flagged REVIEW: 4 (28.6%)
 Flags (a sample can carry more than one):
+       2  5 primary position(s) rest on BAM pileup alone (no Clair3 evidence)
+       1  A2.06 pattern: c.1061delC seen in 53% of reads, c.467C>T in only 0% (100 reads)
+       1  ISBT defines A2.06 as c.1061delC alone (A2.01 also needs c.467C>T). Rare allele: confirm that c.467C>T is truly absent
        1  A1.02 pattern: c.467C>T seen in 44% of reads, c.1061delC in only 0% (85 reads)
        1  ISBT defines A1.02 as c.467C>T alone. Rare allele: confirm that the deletion is truly absent. c.467C>T plus c.804dupG is ABO*AEL.08 (insertion signal here: 0%)
        1  ONT can under-read an insertion in the 7-G run
        1  low depth at primary positions (min 23 reads < 30)
 Evidence (Clair3 + BAM pileup):
-      10  CLAIR3+BAM
-Evidence basis: variant evidence=10
+      14  CLAIR3+BAM
+Evidence basis: variant evidence=14
 A2 trace:
-       2  1 A2 confirmed (c.467 + c.1061delC)
+       5  1 A2 confirmed (c.467 + c.1061delC)
        1  2 A1.02 pattern: c.467C>T without c.1061delC (ABO*A1.02)
+       1  3 A2.06 pattern: c.1061delC without c.467C>T (ABO*A2.06)
        1  4 No A2 evidence (both primary markers reference)
        6  n/a (no A allele)

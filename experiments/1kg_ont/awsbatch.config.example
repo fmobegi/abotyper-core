@@ -1,0 +1,26 @@
+// nf-core/abotyper on AWS Batch. Copy to awsbatch.config and fill in the <...> values.
+//
+// The data/ results came from one Batch job queue with two compute environments: spot first
+// (SPOT_PRICE_CAPACITY_OPTIMIZED, max 24 vCPUs; m6i/m6a/r6i/c6i 2xlarge-4xlarge), then on-demand for
+// overflow (max 16 vCPUs; m6i/m6a/r6i 4xlarge). The ECS-optimised Amazon Linux AMI had the AWS CLI v2
+// installed at /opt/awscliv2 by the launch template's user data.
+// Tasks requested 1-4 vCPUs and 2-15 GB each with the settings below.
+workDir = 's3://<bucket>/work'
+
+process {
+    executor       = 'awsbatch'
+    queue          = '<job-queue>'
+    // per task: up to 4 vCPUs and 15 GB (Clair3, minimap2); the single-CPU typing and QC steps need far less
+    resourceLimits = [cpus: 4, memory: 15.GB, time: 16.h]
+    withLabel: process_single { memory = { 2.GB * task.attempt } }
+}
+
+aws {
+    region  = '<region>'
+    // profile = '<aws-cli-profile>'
+    batch {
+        cliPath              = '/opt/awscliv2/bin/aws'
+        maxParallelTransfers = 4
+        maxSpotAttempts      = 3
+    }
+}

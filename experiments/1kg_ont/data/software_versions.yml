@@ -1,0 +1,37 @@
+ABOTYPERCORE_AGGREGATE:
+  abotyper-core: 0.4.1
+ABOTYPERCORE_CLAIR2HAPLOTYPES:
+  abotyper-core: 0.4.1
+ABOTYPERCORE_CLAIR2METRICS:
+  abotyper-core: 0.4.1
+ABOTYPERCORE_PANELTOBED:
+  abotyper-core: 0.4.1
+ABOTYPERCORE_PILEUP2METRICS:
+  abotyper-core: 0.4.1
+ABOTYPERCORE_PREDICTPHENOTYPE:
+  abotyper-core: 0.4.1
+ABOTYPERCORE_READTYPER:
+  abotyper-core: 0.4.1
+BCFTOOLS_NORM:
+  bcftools: 1.25
+BCFTOOLS_QUERY:
+  bcftools: 1.25
+BCFTOOLS_VIEW:
+  bcftools: 1.25
+CLAIR3:
+  clair3: 2.0.5
+MINIMAP2_ALIGN:
+  minimap2: 2.30-r1287
+NANOPLOT:
+  NanoPlot: 1.48.0
+SAMTOOLS_COVERAGE:
+  samtools: 1.25
+SAMTOOLS_FLAGSTAT:
+  samtools: 1.25
+SAMTOOLS_MPILEUP:
+  samtools: 1.25
+SAMTOOLS_STATS:
+  samtools: 1.25
+Workflow:
+    nf-core/abotyper: v1.1.0dev
+    Nextflow: 26.10.5

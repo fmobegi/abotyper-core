@@ -1,7 +1,9 @@
 """Shared fixtures for the bin/ script tests.
 
-The golden tests run every typing step, with the command lines nf-core/abotyper uses, on the 10 samples of the
-nf-core/abotyper pipeline test (tests/python/fixtures/<sample>/) and compare every output with tests/python/golden/.
+The golden tests run every typing step, with the command lines nf-core/abotyper uses, on the 14 fixture samples
+(tests/fixtures/<sample>/) and compare every output with tests/golden/. Ten come from reference cell lines; the four
+A2 samples (barcode11-14) are simulated reads from nf-core/test-datasets (branch abotyper). When Clair3 wrote no gVCF
+and no phased VCF (two of the A2 samples), the steps use its VCF and skip the haplotypes, as the pipeline does.
 Set UPDATE_GOLDEN=1 to rewrite the golden files after an intended change.
 """
 import os
@@ -61,7 +63,7 @@ def normalise(text, tmp):
 
 @pytest.fixture(scope="session")
 def chain(tmp_path_factory):
-    """Run every Python step of the pipeline on the 10 fixture samples; return {relative name: text}."""
+    """Run every Python step of the pipeline on the fixture samples; return {relative name: text}."""
     tmp = tmp_path_factory.mktemp("chain")
     out = {}
     run("abotyper-panel-to-bed", "--panel", PANEL, "--output", "abo_variant_panel.bed", cwd=tmp)
@@ -71,10 +73,14 @@ def chain(tmp_path_factory):
         d = DATA / s
         w = tmp / s
         w.mkdir()
-        run("abotyper-clair2metrics", "-i", d / f"{s}_clair3.merge_output.gvcf.gz", "-o", f"{s}.clair.AlignmentStatistics.tsv",
-            "--panel", PANEL, cwd=w)
-        run("abotyper-clair2haplotypes", "-i", d / f"{s}_clair3.phased_merge_output.vcf.gz", "-o", f"{s}.Haplotypes.tsv",
-            "--panel", PANEL, cwd=w)
+        # the gVCF, or else the VCF, as the pipeline passes to ABOTYPERCORE_CLAIR2METRICS
+        calls = d / f"{s}_clair3.merge_output.gvcf.gz"
+        if not calls.exists():
+            calls = d / f"{s}_clair3.merge_output.vcf.gz"
+        run("abotyper-clair2metrics", "-i", calls, "-o", f"{s}.clair.AlignmentStatistics.tsv", "--panel", PANEL, cwd=w)
+        phased = d / f"{s}_clair3.phased_merge_output.vcf.gz"
+        if phased.exists():
+            run("abotyper-clair2haplotypes", "-i", phased, "-o", f"{s}.Haplotypes.tsv", "--panel", PANEL, cwd=w)
         run("abotyper-pileup2metrics", "--pileup", d / f"{s}.pileup.txt", "--clair-metrics", f"{s}.clair.AlignmentStatistics.tsv",
             "--panel", PANEL, "--sample", s, "--merged-out", f"{s}.AlignmentStatistics.tsv",
             "--pileup-out", f"{s}.pileup_metrics.tsv", "--concordance-out", f"{s}.concordance.tsv",
@@ -83,12 +89,14 @@ def chain(tmp_path_factory):
             "-c", d / f"{s}.coverage.txt", "--panel", PANEL, cwd=w)
         for f in ("clair.AlignmentStatistics.tsv", "Haplotypes.tsv", "AlignmentStatistics.tsv", "pileup_metrics.tsv",
                   "concordance.tsv", "evidence_status.tsv", "ABOPhenotype.txt"):
-            out[f"{s}/{s}.{f}"] = (w / f"{s}.{f}").read_text(encoding="utf-8")
+            if (w / f"{s}.{f}").exists():
+                out[f"{s}/{s}.{f}"] = (w / f"{s}.{f}").read_text(encoding="utf-8")
         # the per_sample_processing/<id>/combined layout ABO_SNPS2PHENO builds in its task
         c = agg / "per_sample_processing" / s / "combined"
         c.mkdir(parents=True)
         for f in ("ABOPhenotype.txt", "Haplotypes.tsv", "evidence_status.tsv", "concordance.tsv"):
-            shutil.copy(w / f"{s}.{f}", c)
+            if (w / f"{s}.{f}").exists():
+                shutil.copy(w / f"{s}.{f}", c)
         for f in ("coverage.txt", "stats", "flagstat"):
             shutil.copy(d / f"{s}.{f}", c)
     run("abotyper-aggregate", "per_sample_processing", "--panel", PANEL, "--threads", "1", cwd=agg)

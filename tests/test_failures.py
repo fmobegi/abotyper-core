@@ -3,7 +3,7 @@ import shutil
 import subprocess
 import sys
 
-from conftest import PANEL, STATE
+from conftest import PANEL, SAMPLES, STATE
 
 
 def test_corrupt_haplotype_table_fails_the_run_but_reports_the_rest(tmp_path, chain):
@@ -17,4 +17,4 @@ def test_corrupt_haplotype_table_fails_the_run_but_reports_the_rest(tmp_path, ch
     assert r.returncode == 1, r.stdout[-2000:]
     assert "failed sample ABO_BO1_barcode06" in r.stderr
     rows = (tmp_path / "final_export.csv").read_text(encoding="utf-8").splitlines()[1:]
-    assert len(rows) == 9 and not any(row.startswith("ABO_BO1,") for row in rows)
+    assert len(rows) == len(SAMPLES) - 1 and not any(row.startswith("ABO_BO1,") for row in rows)

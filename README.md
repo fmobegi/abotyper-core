@@ -110,20 +110,27 @@ ruff check src tests
 pytest
 ```
 
-The golden tests run every step on ten fixture samples and compare the outputs byte for byte (xlsx cell by cell)
+The golden tests run every step on fourteen fixture samples and compare the outputs byte for byte (xlsx cell by cell)
 with `tests/golden/`. After an intended output change, regenerate them with `UPDATE_GOLDEN=1 pytest` and review the
 diff. `tests/requirements-pinned.txt` lists the versions the golden files were made with.
 
 ### Test data
 
-The files in `tests/fixtures/`, `tests/golden/` and `tests/readtyper/` come from reference cell lines with
-characterised ABO genotypes, sequenced while the laboratory assay was developed and shared with the supplier's
-agreement. They are not from donors or other research participants. They cover the ABO amplicon only:
+The test data cover the ABO amplicon only and come from two sources.
 
-- variant calls, pileups and typing results for ten samples;
-- one 12-read BAM for the read-level typer.
+**Reference cell lines.** Ten fixture samples (`barcode01` to `barcode10`) and the 12-read BAM in
+`tests/readtyper/` come from reference cell lines with characterised ABO genotypes, sequenced while the laboratory
+assay was developed and shared with the supplier's agreement. They are not from donors or other research
+participants.
 
-The nf-core/abotyper pipeline tests on simulated reads instead (nf-core/test-datasets, branch `abotyper`).
+**Simulated A2 samples.** Four fixture samples (`barcode11` to `barcode14`: A2/O1, A1/A2, A2/B and ABO\*A2.06/O1)
+come from simulated reads in nf-core/test-datasets (branch `abotyper`), generated from ISBT allele sequences with no
+human data. Their variant calls, coverage and statistics are nf-core/abotyper outputs; their pileups were made from
+the pipeline's BAMs with its `samtools mpileup` settings (`-a -B -d 0 -Q 7 -q 1`, panel BED). Clair3 writes no gVCF or
+phased VCF for two of them (A1/A2 and A2.06/O1), so they also test the pipeline's fallback to the Clair3 VCF.
+
+For each sample, `tests/fixtures/<sample>/` holds the variant calls, pileup, coverage and statistics, and
+`tests/golden/` the typing results. The nf-core/abotyper pipeline itself tests on simulated reads only.
 
 ### Branches and releases
 

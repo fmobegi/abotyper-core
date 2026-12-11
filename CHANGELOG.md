@@ -13,8 +13,14 @@ genotypes). Read-level typing is unchanged.
   Below `a2_min_reads` (30) the call carries a subtype confidence (Moderate at 20-29 reads, Low below 20) in the A
   subtype note and goes to REVIEW; before, the sample was reported as a bare A. In the evaluation this named the
   subtype in five samples reported as A, each as Illumina, and typed an A2/A2 sample reported as A1/A1 correctly.
-- With both changes, per-position calls agreed with read-level calls in 221 of 247 samples (217 before); no
-  read-level call, phenotype or QC status of the other samples changed.
+- Allele naming: an O allele with no fired sub-allele marker is named at family level (`ABO*O.01`) instead of the
+  reference allele (`ABO*O.01.01`) when a marker that would name another allele of the family (c.106/188/189/220,
+  for `ABO*O.01.02`) has too few reads (`named_marker_min_reads`) to be read. The reference name claimed those
+  markers were absent, which a per-position call at that depth cannot show, and disagreed with read-level calls
+  that phase them. In the evaluation this renamed the O allele in 52 low-coverage samples; 16 that read as
+  "methods disagree" now agree, 14 of them return to PASS.
+- With these changes, per-position calls agreed with read-level calls in 237 of 247 samples (217 before) and QC
+  passed 219 (201 before); no read-level call or phenotype changed.
 
 ## 0.4.1 (2026-11-16)
 

@@ -186,3 +186,17 @@ def test_commands_installed():
                      "abotyper-pileup2metrics", "abotyper-predict-phenotype", "abotyper-aggregate",
                      "abotyper-calibrate-panel", "abotyper-rename-samples",
                      "abotyper-readtyper"}
+
+
+def test_o_allele_family_name_when_its_markers_are_low_coverage():
+    """An O1 allele is not named ABO*O.01.01 when a marker that would name another O.01 allele had too few reads."""
+    from abotyper_core.naming import encode_allele, encode_extended_genotype
+    p = abo_panel.load_panel(PANEL)
+    m106 = p.get("onull_106")
+    assert encode_allele("O1") == "ABO*O.01.01"
+    assert encode_allele("O1", lowcov_markers=[m106]) == "ABO*O.01"
+    assert encode_extended_genotype("A2.01/O1", lowcov_markers=[m106]) == "ABO*A2.01/ABO*O.01"
+    # read with enough depth and absent: the reference O allele stays named
+    assert encode_allele("O1", absent_markers=[m106]) == "ABO*O.01.01"
+    # A and B alleles keep their reference names
+    assert encode_allele("A1", lowcov_markers=[m106]) == "ABO*A1.01"

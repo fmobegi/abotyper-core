@@ -230,6 +230,7 @@ class CallingMixin:
             elif result and not result.get("reason") and nreads and nreads >= (marker.min_reads or 0):
                 self._absent_markers.append(marker)      # read with enough depth and not carried
             elif result and result.get("reason") == "low_coverage":
+                self._lowcov_markers.append(marker)      # too few reads to name or rule out its alleles
                 warnings.append(
                     f"Low coverage at {marker.cdna_change} — {marker.category} "
                     f"subtyping unreliable"
@@ -336,6 +337,7 @@ class CallingMixin:
             BwSubtype = ""
             self._fired_markers = []   # non-primary markers that fired; refine ISBT allele names
             self._absent_markers = []  # markers scanned with enough coverage that did not fire; rule alleles out
+            self._lowcov_markers = []  # markers with too few reads to name or rule out an allele
             self._fired_pct = {}
             self._a_low_cov = None     # (reads, confidence) when an A subtype was named below a2_min_reads
 
@@ -977,7 +979,8 @@ class CallingMixin:
         for tok, h in zip(tokens, fits[0]):
             mine = [(mk, alt) for mk, alt, p in fired_pos if p in haps[h]]
             others = [mk for mk, alt, p in fired_pos if p not in haps[h]]
-            names.append(encode_allele(tok, mine, list(absent) + others, primary_carriers(self.panel), pooled=False))
+            names.append(encode_allele(tok, mine, list(absent) + others, primary_carriers(self.panel), pooled=False,
+                                       lowcov_markers=getattr(self, "_lowcov_markers", ())))
         return "/".join(sorted(names) if tokens[0] == tokens[1] else names)
 
     def _encode_with_phase(self, ext: str, evidence):
@@ -989,4 +992,5 @@ class CallingMixin:
         if named:
             return named, True
         return encode_extended_genotype(ext, self._fired_markers, self._absent_markers, primary_carriers(self.panel),
-                                        fired_pct=self._fired_pct), False
+                                        fired_pct=self._fired_pct,
+                                        lowcov_markers=getattr(self, "_lowcov_markers", ())), False

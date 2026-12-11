@@ -92,7 +92,8 @@ def primary_carriers(panel):
     return tuple(out)
 
 
-def encode_allele(token: str, fired_markers=(), absent_markers=(), carriers=None, pooled: bool = True, other_token: str = "") -> str:
+def encode_allele(token: str, fired_markers=(), absent_markers=(), carriers=None, pooled: bool = True, other_token: str = "",
+                  lowcov_markers=()) -> str:
     """Internal allele token (A1, O2, ...) -> ISBT-style name.
 
     Starts from the reference allele of the token's family, then narrows using the
@@ -103,6 +104,10 @@ def encode_allele(token: str, fired_markers=(), absent_markers=(), carriers=None
     ABO*O.01.75 needs c.106G>T, so it is ruled out when c.106 reads as reference.
     One surviving candidate -> that allele; several -> the family name only (not resolved
     further); none -> the reference allele. Unknown tokens pass through.
+
+    An O allele with no fired sub-allele marker is named at family level (ABO*O.01), not the reference allele, when
+    a marker that would name another allele of the family had too few reads to be read (lowcov_markers): the
+    reference name would claim that marker is absent.
     """
     t = str(token).strip()
     default = ISBT_ALLELE_NAMES.get(t, t)
@@ -117,6 +122,9 @@ def encode_allele(token: str, fired_markers=(), absent_markers=(), carriers=None
         if cand:
             sets.append(cand)
     if not sets:
+        if t in _SAME_FAMILY_SPLIT and any(a.startswith(fam) and a != default
+                                           for mk in lowcov_markers for a in _marker_candidate_alleles(mk)):
+            return fam.rstrip(".")
         return default
     common = set.intersection(*sets)
     cands = common if common else set.union(*sets)
@@ -145,7 +153,8 @@ def encode_allele(token: str, fired_markers=(), absent_markers=(), carriers=None
     return fam.rstrip(".")   # ambiguous: family only, e.g. ABO*O.01
 
 
-def encode_extended_genotype(ext: str, fired_markers=(), absent_markers=(), carriers=None, fired_pct=None) -> str:
+def encode_extended_genotype(ext: str, fired_markers=(), absent_markers=(), carriers=None, fired_pct=None,
+                             lowcov_markers=()) -> str:
     """'A2.01/O1' -> 'ABO*A2.01/ABO*O.01.01'. 'Unknown', 'Error' and empty values are left untouched."""
     if not isinstance(ext, str) or ext in ("", "Unknown", "Error"):
         return ext
@@ -161,8 +170,9 @@ def encode_extended_genotype(ext: str, fired_markers=(), absent_markers=(), carr
         het = [m for m in markers if m not in hom]
         if het:
             tok = tokens[0]
-            with_het = encode_allele(tok, hom + het, absent, carriers, pooled=False)
-            without = encode_allele(tok, hom, absent + [_unpack_fired(m)[0] for m in het], carriers, pooled=False)
+            with_het = encode_allele(tok, hom + het, absent, carriers, pooled=False, lowcov_markers=lowcov_markers)
+            without = encode_allele(tok, hom, absent + [_unpack_fired(m)[0] for m in het], carriers, pooled=False,
+                                    lowcov_markers=lowcov_markers)
             return "/".join(sorted([with_het, without]))
     if "B" in tokens:
         # B-lineage backbone SNPs (associated alleles include ABO*B.*) come from the B
@@ -170,7 +180,8 @@ def encode_extended_genotype(ext: str, fired_markers=(), absent_markers=(), carr
         backbone = [m for m in markers if "ABO*B.*" in (getattr(_unpack_fired(m)[0], "associated_alleles", "") or "")]
         non_b = [m for m in markers if m not in backbone]
         return "/".join(encode_allele(t, markers if t == "B" else non_b, absent, carriers,
-                                      other_token=tokens[1 - i] if len(tokens) == 2 else "")
+                                      other_token=tokens[1 - i] if len(tokens) == 2 else "", lowcov_markers=lowcov_markers)
                         for i, t in enumerate(tokens))
-    return "/".join(encode_allele(t, markers, absent, carriers, other_token=tokens[1 - i] if len(tokens) == 2 else "")
+    return "/".join(encode_allele(t, markers, absent, carriers, other_token=tokens[1 - i] if len(tokens) == 2 else "",
+                                  lowcov_markers=lowcov_markers)
                     for i, t in enumerate(tokens))

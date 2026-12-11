@@ -717,7 +717,7 @@ class ABOReportParser(CallingMixin, ReconcileMixin, ReportMixin):
     @staticmethod
     def _allele_forms(name: str) -> set:
         """A name and the ISBT names it stands for: a haplotype named from the table of unlisted haplotypes
-        (ABO*O.01.24[+c.220C>T], ABO*O.01.12-like) also stands for the ISBT allele it was called as."""
+        (ABO*O.01.36[-c.829G>A], ABO*O.01.12-like) also stands for the ISBT allele it was called as."""
         from .readtyper import _default_unlisted
         n = name.strip()
         forms = {n, re.sub(r"\[.*\]$", "", n)}

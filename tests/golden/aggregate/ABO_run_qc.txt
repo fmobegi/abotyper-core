@@ -4,8 +4,8 @@ abotyper-core: <VERSION>
 Panel version: 2.3.0
 Panel source: nf-core/abotyper legacy panel (v1.2.0) + ISBT ABO allele table v9
 ISBT ABO allele table: v9 (blooddatabase.isbtweb.org/system/ABO)
-ISBT table checked: 2026-10-16
-ISBT table release date: not stated in the table file; set from the ISBT database release notes
+ISBT table checked: 2026-12-12
+ISBT table release date: 2026-12-01 (ISBT release 22)
 Samples: 14   flagged REVIEW: 4 (28.6%)
 Flags (a sample can carry more than one):
        2  5 primary position(s) rest on BAM pileup alone (no Clair3 evidence)

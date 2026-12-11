@@ -84,8 +84,9 @@
 meta:
   panel_version: "2.3.0"
   isbt_allele_table_version: "v9 (blooddatabase.isbtweb.org/system/ABO)"
-  isbt_allele_table_checked: "2026-10-16"
-  isbt_allele_table_release_date: "not stated in the table file; set from the ISBT database release notes"
+  isbt_allele_table_checked: "2026-12-12"
+  isbt_release: 22
+  isbt_allele_table_release_date: "2026-12-01 (ISBT release 22)"
   isbt_coverage_table: "abotyper_core/data/abo_isbt_v9_coverage.tsv (every ISBT v9 / v1.1 DNA change and where the panel handles it)"
   source: "nf-core/abotyper legacy panel (v1.2.0) + ISBT ABO allele table v9"
   reference_transcript: "NM_020469.3"
@@ -1081,7 +1082,7 @@ variants:
       alt_call_label: "O-null/Aweak backbone",
       variant_threshold_pct: 15,
       min_reads: 30,
-      associated_alleles: "ABO*AW.08;ABO*AW.09;ABO*O.01.02;ABO*O.01.35;ABO*O.01.36;ABO*O.01.39;ABO*O.01.67;ABO*O.01.75;ABO*O.02.01;ABO*O.02.02;ABO*O.02.03;ABO*O.02.04",
+      associated_alleles: "ABO*AW.08;ABO*AW.09;ABO*O.01.02;ABO*O.01.24;ABO*O.01.35;ABO*O.01.36;ABO*O.01.39;ABO*O.01.67;ABO*O.01.75;ABO*O.02.01;ABO*O.02.02;ABO*O.02.03;ABO*O.02.04",
       notes: "Requires combined exon2-7 amplicon.",
       source: ISBT_v9,
     }

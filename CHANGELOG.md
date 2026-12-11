@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+Per-position typing, from the 1000 Genomes nanopore evaluation (247 R10.4.1 samples against phased Illumina
+genotypes). Read-level typing is unchanged.
+
+- `abotyper-pileup2metrics`: at a primary deletion marker in a homopolymer run (c.261delG, c.1061delC), the
+  pileup's deletion fraction is used when it is higher than Clair3's, which under-calls these deletions; the read
+  count stays Clair3's. The concordance table names the source `BAM_PILEUP (homopolymer deletion)`. In the
+  evaluation this corrected three O1/O1 samples typed A1/O and an A2/O1 typed A1.02/O.
+- `abotyper-predict-phenotype`: an A subtype (A2.01, A2.06, A1.02) is named however few reads the A2 markers have.
+  Below `a2_min_reads` (30) the call carries a subtype confidence (Moderate at 20-29 reads, Low below 20) in the A
+  subtype note and goes to REVIEW; before, the sample was reported as a bare A. In the evaluation this named the
+  subtype in five samples reported as A, each as Illumina, and typed an A2/A2 sample reported as A1/A1 correctly.
+- With both changes, per-position calls agreed with read-level calls in 221 of 247 samples (217 before); no
+  read-level call, phenotype or QC status of the other samples changed.
+
 ## 0.4.1 (2026-11-16)
 
 - Three more recurring haplotypes in `abo_unlisted_haplotypes.tsv`, each seen in 4-6 libraries of the

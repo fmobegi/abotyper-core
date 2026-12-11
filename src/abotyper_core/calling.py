@@ -337,13 +337,20 @@ class CallingMixin:
             self._fired_markers = []   # non-primary markers that fired; refine ISBT allele names
             self._absent_markers = []  # markers scanned with enough coverage that did not fire; rule alleles out
             self._fired_pct = {}
+            self._a_low_cov = None     # (reads, confidence) when an A subtype was named below a2_min_reads
+
+            def subtype_confidence(n_reads: float) -> str:
+                """Confidence of an A-subtype call from the reads at its markers: High at a2_min_reads or more,
+                Moderate from 20, Low below. Below High the call is still made, with a note, and goes to REVIEW."""
+                thr = self.panel.threshold("a2_min_reads")
+                return "High" if n_reads >= thr else ("Moderate" if n_reads >= min(20, thr) else "Low")
 
             def determine_a2_subtype(markers_found: List[str]):
                 has_del = "c.1061del" in markers_found
                 has_297 = "c.297G" in markers_found
                 # ISBT: ABO*A2.01 = c.467C>T + c.1061delC; ABO*A2.06 = c.1061delC alone. c.907G>A and c.1032G>A
                 # are pipeline background markers, not part of any ISBT definition, so they never name an allele.
-                if has_del and state_exon7_93 == "ref" and nreads_exon7_p422 >= self.panel.threshold("a2_min_reads"):
+                if has_del and state_exon7_93 == "ref":
                     return "A2.06", None
                 if has_297 and has_del:
                     return "A2.01", "c.297A>G"
@@ -363,7 +370,14 @@ class CallingMixin:
                 # single A2.01 allele, so it reports as "A1 and A2", never
                 # the bare alt label "A2" -- check the semantic state (alt OR
                 # het), not the ref-only-vs-alt-only display string.
-                has_del = state_exon7_685 in ("alt", "het") and nreads_exon7_p422 >= self.panel.threshold("a2_min_reads")
+                # Low coverage does not stop the A2 call: it is named, with a note (the a2_min_reads threshold is
+                # advisory)
+                has_del = state_exon7_685 in ("alt", "het")
+                if has_del and nreads_exon7_p422 < self.panel.threshold("a2_min_reads"):
+                    conf = subtype_confidence(nreads_exon7_p422)
+                    self._a_low_cov = (int(nreads_exon7_p422), conf)
+                    warns.append(f"A2 subtype confidence {conf}: named on {int(nreads_exon7_p422)} reads at c.1061delC "
+                                 f"(below {self.panel.threshold('a2_min_reads')})")
                 a907_marker = self.panel.role("background_907")
                 a1032_marker = self.panel.role("background_1032")
                 has_907 = False
@@ -541,10 +555,16 @@ class CallingMixin:
 
                     return clean_subtype, warning_text, zygosity
                 warning_text = "; ".join(warns) if warns else None
-                # ISBT: ABO*A1.02 = c.467C>T alone. Named only when c.1061delC is clearly absent on enough reads,
-                # because a missed deletion looks the same and was the usual cause of this pattern in earlier audits.
-                if (state_exon7_93 in ("alt", "het") and state_exon7_685 == "ref"
-                        and nreads_exon7_p685 >= self.panel.threshold("a2_min_reads") and nreads_exon7_p422 >= self.panel.threshold("a2_min_reads")):
+                # ISBT: ABO*A1.02 = c.467C>T alone. A missed deletion looks the same and was the usual cause of this
+                # pattern in earlier audits, so below a2_min_reads at either marker the call carries a low-coverage note.
+                if state_exon7_93 in ("alt", "het") and state_exon7_685 == "ref":
+                    low = int(min(nreads_exon7_p685, nreads_exon7_p422))
+                    if low < self.panel.threshold("a2_min_reads"):
+                        conf = subtype_confidence(low)
+                        self._a_low_cov = (low, conf)
+                        note = (f"A1.02 subtype confidence {conf}: named on {low} reads at c.467/c.1061 (below "
+                                f"{self.panel.threshold('a2_min_reads')}; a missed c.1061delC would make this A2)")
+                        warning_text = f"{warning_text}; {note}" if warning_text else note
                     return "A1.02", warning_text, ("het" if state_exon7_93 == "het" else "hom")
                 m467 = self.panel.role("a1a2_467")
                 if m467 is not None and type_exon7_93 in (m467.alt_call_label, m467.ref_call_label):
@@ -716,6 +736,9 @@ class CallingMixin:
             has_A = any(t.startswith("A") for t in tokens)
 
             qc_review.extend(background_notes)
+            if self._a_low_cov is not None:
+                qc_review.append(f"A subtype named with {self._a_low_cov[1].lower()} confidence "
+                                 f"({self._a_low_cov[0]} reads at the A2 markers < {self.panel.threshold('a2_min_reads')})")
 
             # --- A2 trace ---
             A2Trace = "n/a (no A allele)"

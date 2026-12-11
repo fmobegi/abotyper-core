@@ -269,9 +269,17 @@ def main() -> int:
         bmis = float(prow[3]) if pdepth > 0 else None
         if has_c and has_b:
             n_both += 1
-            merged.append(crow[:len(COLUMNS)])
-            source = "CLAIR3+BAM"
             delta = bmis - cmis
+            # Clair3 under-calls deletions in homopolymer runs (c.261delG, c.1061delC); the pileup counts deletions
+            # across the whole run, so at a primary deletion marker the higher deletion fraction (the pileup's) is
+            # used. The depth stays Clair3's: the pileup's is a read or two lower, which is not new evidence.
+            del_only = {t.lower() for t in m.alt_bases()} == {"del"}
+            if primary and del_only and delta > 0:
+                merged.append(list(prow[:len(COLUMNS) - 1]) + [crow[len(COLUMNS) - 1]])
+                source = "BAM_PILEUP (homopolymer deletion)"
+            else:
+                merged.append(crow[:len(COLUMNS)])
+                source = "CLAIR3+BAM"
             flag = "DISCORDANT" if abs(delta) >= args.discordance_threshold else "CONCORDANT"
             if flag == "DISCORDANT":
                 disc_all.append(name)

@@ -133,4 +133,4 @@ Ref_Position_1based	Ref_Base	Match_Percent	Mismatch_Percent	Insertion_Percent	De
 24531	N	100	0	0	0	0	0	0	0	90
 24539	C	100	0	0	0	0	0	100	0	90
 24540	G	100	0	0	0	0	100	0	0	90
-24544	C	61	39	0	39	0	0	60	0	100
+24544	C	60.20	39.80	0	39.80	0	0	60.20	0	100

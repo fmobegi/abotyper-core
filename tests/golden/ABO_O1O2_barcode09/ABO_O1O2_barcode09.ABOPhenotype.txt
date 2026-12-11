@@ -6,7 +6,7 @@ Deletion: O blood type (O1).
 (1-based) Position:22694, Reference Base=N
 Aligned Read Count:92 (reads=92, cov=16)
 Mat	Mis	Ins	Del	A	G	C	T
-52.17	47.83	0	47.83	0	0	0	0
+50	48.86	1.14	48.86	0	0	0	0
 
 # -------- Subtype / null-allele variants --------
 

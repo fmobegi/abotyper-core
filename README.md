@@ -110,7 +110,7 @@ ruff check src tests
 pytest
 ```
 
-The golden tests run every step on ten fixture samples and compare the outputs byte for byte (xlsx cell by cell)
+The golden tests run every step on fourteen fixture samples and compare the outputs byte for byte (xlsx cell by cell)
 with `tests/golden/`. After an intended output change, regenerate them with `UPDATE_GOLDEN=1 pytest` and review the
 diff. `tests/requirements-pinned.txt` lists the versions the golden files were made with.
 
@@ -124,6 +124,9 @@ agreement. They are not from donors or other research participants. They cover t
 - one 12-read BAM for the read-level typer.
 
 The nf-core/abotyper pipeline tests on simulated reads instead (nf-core/test-datasets, branch `abotyper`).
+
+Four further fixture samples (`barcode11` to `barcode14`: A2/O1, A1/A2, A2/B and ABO\*A2.06/O1) are nf-core/abotyper
+outputs for simulated reads from that branch.
 
 ### Branches and releases
 

@@ -15,7 +15,7 @@ def panel_yaml():
 
 
 def aggregate_with(panel_data, tmp_path, chain):
-    """Rerun the aggregation of the 10 samples with another panel; return final_export.csv and ABO_result.txt."""
+    """Rerun the aggregation of the fixture samples with another panel; return final_export.csv and ABO_result.txt."""
     p = tmp_path / "panel.yaml"
     p.write_text(yaml.safe_dump(panel_data, sort_keys=False), encoding="utf-8")
     run("abotyper-aggregate", STATE["aggregate_dir"] / "per_sample_processing", "--panel", p, "--threads", "1",

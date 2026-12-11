@@ -3,6 +3,10 @@
 # description: 'Agreement between the two lines of evidence (Clair3 and BAM pileup) per sample. Samples with no reads over the ABO region, Clair3-only or BAM-only evidence, or discordant primary positions need review. RESEARCH USE ONLY. Not validated for, and not to be used for, clinical diagnosis or transfusion decisions; confirm results with an accredited method before any clinical use.'
 # plot_type: 'table'
 Sample	Barcode	Evidence source	Evidence status	BAM-only positions	Clair3/BAM discordant	Discordant primary positions	QC status	Typing result
+ABO_A1A2	barcode12	CLAIR3+BAM	OK	133	0	0	REVIEW	ABO*A1.01/ABO*A2.01
+ABO_A206O1	barcode14	CLAIR3+BAM	OK	133	0	0	REVIEW	ABO*A2.06/ABO*O.01.01
+ABO_A2B	barcode13	CLAIR3+BAM	OK	0	0	0	PASS	ABO*A2.01/ABO*B.01
+ABO_A2O1	barcode11	CLAIR3+BAM	OK	0	0	0	PASS	ABO*A2.01/ABO*O.01.01
 ABO_AA	barcode01	CLAIR3+BAM	OK	0	1	0	PASS	ABO*A1.01/ABO*A2.01
 ABO_AB	barcode02	CLAIR3+BAM	OK	0	0	0	PASS	ABO*A2.01/ABO*B.01
 ABO_AO1	barcode03	CLAIR3+BAM	OK	0	0	0	PASS	ABO*A1.01/ABO*O.01.02

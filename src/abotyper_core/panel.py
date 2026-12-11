@@ -251,7 +251,7 @@ DEFAULT_ROLES = {
 
 # Read-depth and read-fraction thresholds used by the typing logic; a panel can override them in meta.thresholds.
 DEFAULT_THRESHOLDS = {
-    "a2_min_reads": 30,                  # reads at c.796 (and c.1061) for an A2 / A1.02 / A2.06 call
+    "a2_min_reads": 30,                  # reads at c.467 / c.1061 below which an A2 / A1.02 call carries a low-coverage note
     "a2_panel_scan_min_reads": 500,      # reads at c.796 for the comprehensive A2-panel scan
     "named_marker_min_reads": 30,        # floor for a non-primary marker to name or rule out an allele
     "c297_min_alt_pct": 25,              # c.297A>G read percentage that counts as present

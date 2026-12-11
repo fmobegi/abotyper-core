@@ -153,7 +153,7 @@ Deletion: A2.
 (1-based) Position:24544, Reference Base=C
 Aligned Read Count:71 (reads=92, cov=16)
 Mat	Mis	Ins	Del	A	G	C	T
-49.30	50.70	0	50.70	0	0	46.48	0
+46.44	52.38	1.18	52.38	0	0	46.44	0
 
 # -------- Subtype / null-allele variants --------
 

@@ -84,7 +84,11 @@ def main():
     ap.add_argument("--jobs-json", help="read saved describe-jobs output instead of calling AWS")
     ap.add_argument("--out", default="data/batch_tasks.tsv")
     a = ap.parse_args()
-    jobs = json.load(open(a.jobs_json)) if a.jobs_json else list_jobs(a.queue, a.region, a.profile)
+    if a.jobs_json:
+        jobs = json.load(open(a.jobs_json))
+        jobs = jobs["jobs"] if isinstance(jobs, dict) else jobs   # describe-jobs output or a bare list
+    else:
+        jobs = list_jobs(a.queue, a.region, a.profile)
     rows = task_rows(jobs, a.exclude_prefix)
     with open(a.out, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]), delimiter="\t", lineterminator="\n")

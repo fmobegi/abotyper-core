@@ -10,7 +10,7 @@ work=${1:-$here/work_truth}
 mkdir -p "$work"
 cd "$work"
 
-vcf=http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr9.filtered.SNV_INDEL_SV_phased_panel.vcf.gz
+vcf=https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/1kGP_high_coverage_Illumina.chr9.filtered.SNV_INDEL_SV_phased_panel.vcf.gz
 
 # The Illumina panel uses NA identifiers where the ONT data use GM.
 cut -f2 "$here/data/r10_samples.tsv" | tail -n +2 > r10_samples.txt

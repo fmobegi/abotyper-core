@@ -1,14 +1,18 @@
 """Compare nf-core/abotyper calls on the 1000 Genomes R10 data with the NYGC 30x Illumina genotypes.
 
 usage: 04_compare.py [--truth data/illumina_truth.tsv] [--readtyping data/ABO_readtyping.tsv]
-                     [--export data/final_export.csv] [--out data/comparison.tsv]
+                     [--export data/final_export.csv] [--position-calls data/position_calls.tsv]
+                     [--out data/comparison.tsv]
 
 Inputs are the pipeline's read-level typing table (ABO_readtyping_mqc.tsv without its comment lines) and its
 final export (final_export.csv). Both calls are reduced to unordered pairs of allele classes (A1, A1.02, A2, B,
 O1, O2) and compared with the Illumina classes:
   read-level call  - the reported call (the ISBT allele pair that best explains the reads);
-  per-position call - the Clair3 + BAM pileup call, which the pipeline reports in the QC flags when it differs
-                      from the read-level call, and which equals the read-level call when the methods agree.
+  per-position call - the Clair3 + BAM pileup call. The pipeline reports it in the QC flags when it differs from
+                      the read-level call. When the methods agree it may be less specific (a bare ABO*A agrees
+                      with A1, A1.02 and A2), so for agreeing samples with an A allele it is taken from
+                      position_calls.tsv (position_calls.py); O and B names cannot be broader than their class,
+                      so for the other agreeing samples it equals the read-level class.
 """
 import argparse
 import csv
@@ -32,7 +36,12 @@ def family(pair):
     return ''.join(sorted((c[0] for c in pair.split('/')), key='ABO'.index)) if pair else ''
 
 
-def compare(truth_path, readtyping_path, export_path):
+def has_a(cls):
+    return any(c.startswith('A') for c in cls.split('/'))
+
+
+def compare(truth_path, readtyping_path, export_path, position_calls_path):
+    position = {r['sample']: r['position_call'] for r in csv.DictReader(open(position_calls_path), delimiter='\t')}
     truth = {r['sample']: r for r in csv.DictReader(open(truth_path), delimiter='\t')}
     export = {r['Sample ID']: r for r in csv.DictReader(open(export_path))}
     rows = []
@@ -51,6 +60,11 @@ def compare(truth_path, readtyping_path, export_path):
             pos_call, pos_cls = 'no call', ''
         elif m:
             pos_call, pos_cls = m.group(1), class_pair(m.group(1))
+        elif has_a(read_cls):
+            if r['Sample'] not in position:
+                raise SystemExit(f"{r['Sample']}: methods agree on an A allele but it is not in {position_calls_path}")
+            pos_call = position[r['Sample']]
+            pos_cls = class_pair(pos_call)
         else:
             pos_call, pos_cls = 'same as read-level', read_cls
         rows.append({
@@ -70,9 +84,10 @@ def main():
     ap.add_argument('--truth', default='data/illumina_truth.tsv')
     ap.add_argument('--readtyping', default='data/ABO_readtyping.tsv')
     ap.add_argument('--export', default='data/final_export.csv')
+    ap.add_argument('--position-calls', default='data/position_calls.tsv')
     ap.add_argument('--out', default='data/comparison.tsv')
     a = ap.parse_args()
-    rows = compare(a.truth, a.readtyping, a.export)
+    rows = compare(a.truth, a.readtyping, a.export, a.position_calls)
     with open(a.out, 'w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]), delimiter='\t', lineterminator='\n')
         w.writeheader()

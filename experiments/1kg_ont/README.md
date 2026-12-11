@@ -6,7 +6,7 @@ the ABO alleles of the same samples in the NYGC 30x Illumina phased panel.
 
 **Result:**
 - The read-level call matched the Illumina allele classes in **247 of 247 samples** (95% CI 98.5–100), including **all 26 A2 carriers**.
-- The per-position call (Clair3 plus BAM pileup) matched in 236. It was wrong in 6 and made no call in 5.
+- The per-position call (Clair3 plus BAM pileup) matched in 231. It was wrong in 6, named no A subtype in 5 (a bare ABO\*A where Illumina has A1.02 or A2), and made no call in 5.
 - The pipeline sent all 30 samples where the two calls differed, or where the per-position call was missing, to review.
 - On AWS Batch, the per-sample steps took **3.75 task-minutes per sample**.
 
@@ -31,9 +31,10 @@ Sample identifiers are public Coriell identifiers. The ONT data use GM, the Illu
 | 1. Extract reads over ABO exons 2–7 (chr9:133,250,000–133,276,000) from each BAM and convert them to FASTQ | `./01_fetch_reads.sh fastq 8` | `fastq/*.fastq.gz` (about 1 GB, not stored) |
 | 2. Expected allele classes from the Illumina panel | `./02_illumina_truth.sh` | `data/illumina_truth.tsv` |
 | 3. Type the FASTQs with the pipeline | `./03_run_pipeline.sh fastq results -profile docker` | `results/` |
-| 4. Compare the calls with the Illumina classes | `python 04_compare.py` | `data/comparison.tsv` |
-| 5. Run time per task (AWS Batch runs) | `python batch_runtimes.py --queue <queue> --exclude-prefix ABO_` | `data/batch_tasks.tsv` |
-| 6. Tables and figure | run `1kg_ont_concordance.ipynb` | `1kg_ont_concordance.png` |
+| 4. Per-position calls where the two methods agree on an A allele | `python position_calls.py results <samples.txt>` | `data/position_calls.tsv` |
+| 5. Compare the calls with the Illumina classes | `python 04_compare.py` | `data/comparison.tsv` |
+| 6. Run time per task (AWS Batch runs) | `python batch_runtimes.py --queue <queue> --exclude-prefix ABO_` | `data/batch_tasks.tsv` |
+| 7. Tables and figure | run `1kg_ont_concordance.ipynb` | `1kg_ont_concordance.png` |
 
 After step 3, copy the pipeline outputs into `data/`:
 - `results/ABO_readtyping_mqc.tsv` becomes `data/ABO_readtyping.tsv`, without its `#` comment lines;
@@ -57,7 +58,8 @@ The GRCh38 coordinates in `data/hg38_sites.tsv` were mapped from NG_006669.2 wit
 
 **Comparison:** both calls are reduced to unordered pairs of allele classes (A1, A1.02, A2, B, O1, O2).
 - The read-level call is the reported call.
-- The per-position call is the one the pipeline reports in its QC flags when it differs from the read-level call. Otherwise it equals the read-level call.
+- The per-position call is the one the pipeline reports in its QC flags when it differs from the read-level call.
+- When the two calls agree, the pipeline reports only the read-level allele pair, and "agree" lets the per-position call be less specific: a bare ABO\*A agrees with A1, A1.02 and A2. O and B names cannot be broader than their class, so for agreeing samples without an A allele the per-position class is the read-level class. For the 75 agreeing samples with an A allele, `position_calls.py` re-runs the aggregation step on their per-position outputs alone (no read-level typing files) to get the per-position call itself.
 
 ## The run in `data/`
 
@@ -66,6 +68,8 @@ The GRCh38 coordinates in `data/hg38_sites.tsv` were mapped from NG_006669.2 wit
 - abotyper-core 0.4.1, variant panel 2.3.0, ISBT allele table v9;
 - Clair3 2.0.5 with model `r1041_e82_400bps_sup_v500`, run on every sample (`--clair3_mode always`);
 - `data/software_versions.yml` has every tool version.
+
+**Per-position calls (`data/position_calls.tsv`):** the 75 agreeing samples with an A allele were run again with the same pipeline commit and settings (AWS Batch, 4 vCPU / 15 GB per task). Their read-level calls and method agreement were identical to the first run.
 
 **AWS Batch setup:**
 - region ap-southeast-2;
@@ -87,6 +91,7 @@ The GRCh38 coordinates in `data/hg38_sites.tsv` were mapped from NG_006669.2 wit
 | `data/hg38_sites.tsv` | NG_006669.2 → GRCh38 positions of the primary diagnostic sites |
 | `data/illumina_truth.tsv` | Expected allele class per haplotype, genotype family and population |
 | `data/ABO_readtyping.tsv`, `data/final_export.csv` | Pipeline outputs of the run (read-level typing table; final export with QC status and flags) |
+| `data/position_calls.tsv` | Per-position call of the 75 samples where the two methods agree on an A allele |
 | `data/comparison.tsv` | One row per sample: expected classes, read-level and per-position calls, match flags, reads, QC |
 | `data/batch_tasks.tsv` | One row per AWS Batch task: step, sample, queue wait, run time, vCPUs, memory |
 | `data/software_versions.yml` | Tool versions reported by the run |

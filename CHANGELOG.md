@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+ISBT allele table release 22 (applied 2026-12-01; closes #11).
+
+- `isbt_abo_alleles.tsv` refreshed to release 22. The only change: ISBT added c.220C>T to `ABO*O.01.24`.
+- c.220C>T (`onull_220`) now lists `ABO*O.01.24` among its alleles, in the panel and the coverage table.
+- `abo_unlisted_haplotypes.tsv`: the `ABO*O.01.24[+c.220C>T]` entry is removed; that haplotype is now the ISBT
+  allele and is reported as `ABO*O.01.24`.
+- Panel `meta`: `isbt_release: 22`, `isbt_allele_table_checked: 2026-12-12`.
+
 Per-position typing, from the 1000 Genomes nanopore evaluation (247 R10.4.1 samples against phased Illumina
 genotypes). Read-level typing is unchanged.
 

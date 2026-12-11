@@ -1,4 +1,4 @@
-# ISBT ABO alleles; isbt_release=21; applied=2026-11-01; fetched=2026-11-12; source=https://blooddatabase.isbtweb.org/system/ABO
+# ISBT ABO alleles; isbt_release=22; applied=2026-12-01; fetched=2026-12-12; source=https://blooddatabase.isbtweb.org/system/ABO
 allele	phenotype	changes	exons	updated	obsolete	provisional
 ABO*A1.01	A1			2025-06-09	0	0
 ABO*A1.02	A1	c.467C>T	Exon 7	2026-04-02	0	0
@@ -152,7 +152,7 @@ ABO*O.01.12	O	c.261del;c.297A>G;c.595C>T;c.646T>A;c.681G>A;c.771C>T;c.829G>A	Exo
 ABO*O.01.13	O	c.261del;c.297A>G;c.646T>A;c.681G>A;c.771C>T;c.829G>A	Exon 6; Exon 6; Exon 7; Exon 7; Exon 7; Exon 7	2026-06-17	0	0
 ABO*O.01.22	O	c.261del;c.467C>T;c.1061del	Exon 6; Exon 7; Exon 7	2026-06-17	0	0
 ABO*O.01.23	O	c.261del;c.297A>G;c.646T>A;c.771C>T;c.829G>A;c.1054C>T	Exon 6; Exon 6; Exon 7; Exon 7; Exon 7; Exon 7	2026-06-17	0	0
-ABO*O.01.24	O	c.106G>T;c.188G>A;c.189C>T;c.261del;c.297A>G;c.526C>G;c.657C>T;c.703G>A;c.796C>A;c.803G>C;c.930G>A	Exon 3; Exon 4; Exon 4; Exon 6; Exon 6; Exon 7; Exon 7; Exon 7; Exon 7; Exon 7; Exon 7	2026-06-17	0	0
+ABO*O.01.24	O	c.106G>T;c.188G>A;c.189C>T;c.220C>T;c.261del;c.297A>G;c.526C>G;c.657C>T;c.703G>A;c.796C>A;c.803G>C;c.930G>A	Exon 3; Exon 4; Exon 4; Exon 5; Exon 6; Exon 6; Exon 7; Exon 7; Exon 7; Exon 7; Exon 7; Exon 7	2026-11-20	0	0
 ABO*O.01.25	O	c.261del;c.454T>C	Exon 6; Exon 7	2026-06-17	0	0
 ABO*O.01.26	O	c.261del;c.768C>A	Exon 6; Exon 7	2026-06-17	0	0
 ABO*O.01.27	O	c.261del;c.318C>T;c.467C>T;c.729C>T	Exon 6; Exon 6; Exon 7; Exon 7	2026-06-17	0	0

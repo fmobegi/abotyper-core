@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 (2026-12-12)
 
 ISBT allele table release 22 (applied 2026-12-01; closes #11).
 

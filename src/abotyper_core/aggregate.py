@@ -173,6 +173,7 @@ class ABOReportParser(CallingMixin, ReconcileMixin, ReportMixin):
         self.nanoplot_dir = nanoplot_dir      # optional folder of NanoPlot output (NanoStats.txt)
         self._fired_markers = []
         self._absent_markers = []
+        self._lowcov_markers = []
         self._fired_pct = {}                  # marker id -> alt % of the call that fired it
         self.sample_metrics = {}             # (sample_name, int barcode) -> Typing-sheet metrics
         self.replicate_stats = {"groups": 0, "discordant_genotype": 0, "discordant_a2": 0}
@@ -716,7 +717,7 @@ class ABOReportParser(CallingMixin, ReconcileMixin, ReportMixin):
     @staticmethod
     def _allele_forms(name: str) -> set:
         """A name and the ISBT names it stands for: a haplotype named from the table of unlisted haplotypes
-        (ABO*O.01.24[+c.220C>T], ABO*O.01.12-like) also stands for the ISBT allele it was called as."""
+        (ABO*O.01.36[-c.829G>A], ABO*O.01.12-like) also stands for the ISBT allele it was called as."""
         from .readtyper import _default_unlisted
         n = name.strip()
         forms = {n, re.sub(r"\[.*\]$", "", n)}

@@ -84,8 +84,9 @@
 meta:
   panel_version: "2.3.0"
   isbt_allele_table_version: "v9 (blooddatabase.isbtweb.org/system/ABO)"
-  isbt_allele_table_checked: "2026-10-16"
-  isbt_allele_table_release_date: "not stated in the table file; set from the ISBT database release notes"
+  isbt_allele_table_checked: "2026-12-12"
+  isbt_release: 22
+  isbt_allele_table_release_date: "2026-12-01 (ISBT release 22)"
   isbt_coverage_table: "abotyper_core/data/abo_isbt_v9_coverage.tsv (every ISBT v9 / v1.1 DNA change and where the panel handles it)"
   source: "nf-core/abotyper legacy panel (v1.2.0) + ISBT ABO allele table v9"
   reference_transcript: "NM_020469.3"
@@ -115,7 +116,7 @@ meta:
     ael_804: ael_804_indel
   # Read-depth and read-percentage thresholds of the typing logic (these are the defaults).
   thresholds:
-    a2_min_reads: 30 # reads at c.796 (and c.1061) for an A2 / A1.02 / A2.06 call
+    a2_min_reads: 30 # reads at c.467 / c.1061 below which an A2 / A1.02 call carries a low-coverage note
     a2_panel_scan_min_reads: 500 # reads at c.796 for the comprehensive A2-panel scan
     named_marker_min_reads: 30 # floor for a non-primary marker to name or rule out an allele
     c297_min_alt_pct: 25 # c.297A>G read percentage that counts as present
@@ -1081,7 +1082,7 @@ variants:
       alt_call_label: "O-null/Aweak backbone",
       variant_threshold_pct: 15,
       min_reads: 30,
-      associated_alleles: "ABO*AW.08;ABO*AW.09;ABO*O.01.02;ABO*O.01.35;ABO*O.01.36;ABO*O.01.39;ABO*O.01.67;ABO*O.01.75;ABO*O.02.01;ABO*O.02.02;ABO*O.02.03;ABO*O.02.04",
+      associated_alleles: "ABO*AW.08;ABO*AW.09;ABO*O.01.02;ABO*O.01.24;ABO*O.01.35;ABO*O.01.36;ABO*O.01.39;ABO*O.01.67;ABO*O.01.75;ABO*O.02.01;ABO*O.02.02;ABO*O.02.03;ABO*O.02.04",
       notes: "Requires combined exon2-7 amplicon.",
       source: ISBT_v9,
     }

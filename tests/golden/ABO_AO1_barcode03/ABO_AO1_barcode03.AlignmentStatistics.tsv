@@ -15,7 +15,7 @@ Ref_Position_1based	Ref_Base	Match_Percent	Mismatch_Percent	Insertion_Percent	De
 22099	C	55.41	44.59	0	0	0	0	55.41	44.59	74
 22115	C	100	0	0	0	0	0	100	0	85
 22680	G	100	0	0	0	0	100	0	0	87
-22694	N	60	40	0	40	0	0	0	0	75
+22694	N	59.09	40.91	0	40.91	0	0	0	0	75
 22699	C	100	0	0	0	0	0	100	0	89
 22701	T	100	0	0	0	0	0	0	100	89
 22711	C	100	0	0	0	0	0	100	0	89
@@ -133,4 +133,4 @@ Ref_Position_1based	Ref_Base	Match_Percent	Mismatch_Percent	Insertion_Percent	De
 24531	N	100	0	0	0	0	0	0	0	84
 24539	C	100	0	0	0	0	0	100	0	84
 24540	G	100	0	0	0	0	100	0	0	84
-24544	C	100	0	0	0	0	0	100	0	84
+24544	C	98.88	1.12	0	1.12	0	0	98.88	0	84

@@ -16,7 +16,7 @@ c.190G>A	2	2	ABO*A2.12;ABO*O.01.82	isbt_190_GA	on_panel
 c.203+1delG	1	1	ABO*AW.45	abantu_intron4_203	on_panel
 c.203G>C	1	1	ABO*AW.03	isbt_203_GC	on_panel
 c.204-98_*3252del	1	0	ABO*O.16	o16_large_deletion	structural_variant			large deletion, not callable from the pileup
-c.220C>T	12	12	ABO*AW.08;ABO*AW.09;ABO*O.01.02;ABO*O.01.35;ABO*O.01.36;ABO*O.01.39;ABO*O.01.67;ABO*O.01.75;ABO*O.02.01;ABO*O.02.02;ABO*	onull_220	on_panel
+c.220C>T	12	13	ABO*AW.08;ABO*AW.09;ABO*O.01.02;ABO*O.01.24;ABO*O.01.35;ABO*O.01.36;ABO*O.01.39;ABO*O.01.67;ABO*O.01.75;ABO*O.02.01;ABO*O.02.02;ABO*	onull_220	on_panel
 c.236C>T	1	1	ABO*AW.17	isbt_236_CT	on_panel
 c.247G>T	1	1	ABO*B3.04	isbt_247_GT	on_panel
 c.261delG	43	45	ABO*O.01.01;ABO*O.01.02;ABO*O.01.04;ABO*O.01.05;ABO*O.01.06;ABO*O.01.07;ABO*O.01.09;ABO*O.01.10;ABO*O.01.11;ABO*O.01.12;	o1_marker	on_panel

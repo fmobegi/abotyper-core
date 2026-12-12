@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Per-position typing calls two primary-marker patterns that had no row in the genotype table. c.261delG makes an
+  allele O even when it also carries the B-defining changes c.796C>A and c.803G>C (`ABO*O.01.24` and related O1
+  alleles), so these need no phasing: a homozygous c.261delG is O/O, and a heterozygous c.261delG with homozygous B
+  changes is B/O. A heterozygous c.261delG with heterozygous B changes is still called B/O1, which the read-level
+  comparison sends to review when the B changes are on the O allele. In the 1000 Genomes evaluation this gave a
+  per-position call to all five samples that had none (four O/O, one B/O), each agreeing with the read-level call;
+  three returned to PASS. Per-position calls now agree with read-level calls in 242 of 247 samples (237 before).
+
 ## 0.5.0 (2026-12-12)
 
 ISBT allele table release 22 (applied 2026-12-01; closes #11).

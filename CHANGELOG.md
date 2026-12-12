@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.1 (2026-12-12)
 
 - Per-position typing calls two primary-marker patterns that had no row in the genotype table. c.261delG makes an
   allele O even when it also carries the B-defining changes c.796C>A and c.803G>C (`ABO*O.01.24` and related O1

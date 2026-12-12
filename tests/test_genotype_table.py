@@ -1,5 +1,5 @@
 """The genotype table gives exactly what the original 15-branch if/elif chain gave, for every combination of the five
-primary-marker states and every outcome of the A-subtype step.
+primary-marker states and every outcome of the A-subtype step, except for the rows added since (ADDED_ROWS).
 
 legacy_chain() is the chain as it was in aggregate_abo_reports.py before the table (nf-core/abotyper 9adba82), kept
 here verbatim as the reference.
@@ -19,6 +19,13 @@ LEGACY_STRINGS = [
     {"ref": "A or O", "alt": "B", "het": "(A or O) and B", "none": ""},                      # c.803G>C
     {"ref": "O and (A or B)", "alt": "O3", "het": "O3 and (O or A or B)", "none": ""},       # c.804
 ]
+# Rows added after the chain (0.5.1): c.261delG makes an allele O even with the B-defining changes on it, so a
+# homozygous c.261delG is O/O, and a heterozygous one with homozygous B changes is B/O. The chain had no call.
+ADDED_ROWS = {
+    ("alt", "het", "ref", "het", "ref"): ("O", "OO", "O1/O1", None),
+    ("alt", "alt", "ref", "alt", "ref"): ("O", "OO", "O1/O1", None),
+    ("het", "alt", "ref", "alt", "ref"): ("B", "BO", "B/O1", None),
+}
 SUBTYPE_OUTCOMES = [("", None, "hom"), ("A2.01", "warn", "het"), ("A2.01", None, "hom"), ("A1.02", "w2", "het"), ("A1", None, "hom")]
 
 
@@ -132,6 +139,9 @@ def test_table_matches_the_original_chain(outcome):
 
         strings = [m[s] for m, s in zip(LEGACY_STRINGS, states)]
         expected = legacy_chain(*strings, subtype("legacy"))
+        if states in ADDED_ROWS:
+            assert expected[:3] == ("Unknown", "Unknown", "Unknown"), states     # new calls, not changed ones
+            expected = ADDED_ROWS[states]
         got = agg.resolve_primary_genotype(states, subtype("table"))
         assert got == expected, (states, outcome)
         # the A-subtype scan has side effects (it records fired markers), so it must run in exactly the same cases
@@ -139,5 +149,16 @@ def test_table_matches_the_original_chain(outcome):
 
 
 def test_table_rows_are_reachable():
-    assert len(agg.GENOTYPE_TABLE) == 15
+    assert len(agg.GENOTYPE_TABLE) == 15 + len(ADDED_ROWS)
+    assert all(agg.GENOTYPE_TABLE[k][:3] == v[:3] for k, v in ADDED_ROWS.items())
     assert all(len(k) == 5 and set(k) <= {"ref", "het", "alt"} for k in agg.GENOTYPE_TABLE)
+
+
+def test_o_allele_with_b_changes():
+    """Every c.261delG copy is an O allele, so these calls need no phasing (1000 Genomes: ABO*O.01.24 samples)."""
+    no_subtype = lambda: (_ for _ in ()).throw(AssertionError("A-subtype step must not run"))  # noqa: E731
+    assert agg.resolve_primary_genotype(("alt", "het", "ref", "het", "ref"), no_subtype)[:3] == ("O", "OO", "O1/O1")
+    assert agg.resolve_primary_genotype(("het", "alt", "ref", "alt", "ref"), no_subtype)[:3] == ("B", "BO", "B/O1")
+    # heterozygous c.261delG with heterozygous B changes keeps the B/O1 row: without phasing it cannot be told from
+    # A/O1 with the B changes on the O allele, which the read-level comparison sends to review
+    assert agg.resolve_primary_genotype(("het", "het", "ref", "het", "ref"), no_subtype)[:3] == ("B", "BO", "B/O1")

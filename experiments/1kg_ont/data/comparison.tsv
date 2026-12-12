@@ -1,93 +1,93 @@
 sample	population	expected	expected_family	readlevel_call	readlevel_class	readlevel_match	position_call	position_class	position_match	methods	informative_reads	margin	minor_allele_share	phenotype	a_subtype	qc_status	qc_flags
-HG02321	AFR/ACB	A2/A2	AA	ABO*A2.01/ABO*A2.01	A2/A2	True	ABO*A1.01/ABO*A1.01	A1/A1	False	disagree	68	14.75	0.0	A	A2	REVIEW	methods disagree: read-level AA ABO*A2.01/ABO*A2.01, position AA ABO*A1.01/ABO*A1.01
+HG02321	AFR/ACB	A2/A2	AA	ABO*A2.01/ABO*A2.01	A2/A2	True	ABO*A2.01/ABO*A2.01	A2/A2	True	agree	68	14.75	0.0	A2.01	A2	PASS	
 HG02334	AFR/ACB	O1/O1	OO	ABO*O.01.01/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	51	32.48	0.458	O		PASS	
-HG02470	AFR/ACB	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	ABO*B.01/ABO*O.01.01	B/O1	True	disagree	33	26.56	0.406	B		REVIEW	haplotype differs from its ISBT allele at known site(s): ABO*O.01.02 at c.681 A>G (possible new allele); methods disagree: read-level BO ABO*B.01/ABO*O.01.02, position BO ABO*B.01/ABO*O.01.01
-HG02484	AFR/ACB	A2/O1	AO	ABO*A2.01/ABO*O.01.27	A2/O1	True	same as read-level	A2/O1	True	agree	51	19.35	0.415	A	A2	PASS	
+HG02470	AFR/ACB	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	same as read-level	B/O1	True	agree	33	26.56	0.406	B		REVIEW	haplotype differs from its ISBT allele at known site(s): ABO*O.01.02 at c.681 A>G (possible new allele)
+HG02484	AFR/ACB	A2/O1	AO	ABO*A2.01/ABO*O.01.27	A2/O1	True	ABO*A2.01/ABO*O.01.27	A2/O1	True	agree	51	19.35	0.415	A	A2	PASS	
 HG02549	AFR/ACB	O1/O1	OO	ABO*O.01.05/ABO*O.01.83	O1/O1	True	same as read-level	O1/O1	True	agree	93	134.06	0.444	O		PASS	
 HG02555	AFR/ACB	O1/O1	OO	ABO*O.01.02/ABO*O.01.02	O1/O1	True	ABO*O.01/ABO*O.01.31	O1/O1	True	disagree	35	15.58	0.121	O		REVIEW	minor allele ABO*O.01.83 on 12% of reads: called homozygous; methods disagree: read-level OO ABO*O.01.02/ABO*O.01.02, position OO ABO*O.01/ABO*O.01.31
 HG02952	AFR/ESN	O1/O1	OO	ABO*O.01.02/ABO*O.01.09	O1/O1	True	same as read-level	O1/O1	True	agree	94	218.6	0.435	O		PASS	
-HG02968	AFR/ESN	A2/O1	AO	ABO*A2.01/ABO*O.01.09	A2/O1	True	ABO*A1.02/ABO*O.01	A1.02/O1	False	disagree	94	17.74	0.338	A	A2	REVIEW	methods disagree: read-level AO ABO*A2.01/ABO*O.01.09, position AO ABO*A1.02/ABO*O.01
-HG02977	AFR/ESN	A2/O1	AO	ABO*A2.01/ABO*O.01.01	A2/O1	True	same as read-level	A2/O1	True	agree	51	24.66	0.385	A	A2	PASS	
-HG03099	AFR/ESN	A2/O1	AO	ABO*A2.01/ABO*O.01.83	A2/O1	True	same as read-level	A2/O1	True	agree	114	42.63	0.44	A	A2	PASS	
+HG02968	AFR/ESN	A2/O1	AO	ABO*A2.01/ABO*O.01.09	A2/O1	True	ABO*A2.01/ABO*O.01	A2/O1	True	agree	94	17.74	0.338	A	A2	PASS	
+HG02977	AFR/ESN	A2/O1	AO	ABO*A2.01/ABO*O.01.01	A2/O1	True	ABO*A2.01/ABO*O.01.01	A2/O1	True	agree	51	24.66	0.385	A	A2	PASS	
+HG03099	AFR/ESN	A2/O1	AO	ABO*A2.01/ABO*O.01.83	A2/O1	True	ABO*A2.01/ABO*O.01.83	A2/O1	True	agree	114	42.63	0.44	A	A2	PASS	
 HG03118	AFR/ESN	O1/O1	OO	ABO*O.01.02/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	71	33.08	0.167	O		REVIEW	minor allele ABO*O.01.44 on 17% of reads: called homozygous
-HG03123	AFR/ESN	A1.02/O1	AO	ABO*A1.02/ABO*O.01.24[+c.220C>T]	A1.02/O1	True	ABO*B.01/ABO*O.01	B/O1	False	disagree	38	57.49	0.472	A	A1	REVIEW	methods disagree: read-level AO ABO*A1.02/ABO*O.01.24[+c.220C>T], position BO ABO*B.01/ABO*O.01
-HG03129	AFR/ESN	O1/O1	OO	ABO*O.01.24[+c.220C>T]/ABO*O.01.28	O1/O1	True	no call		False	no position call	105	232.01	0.455	O		REVIEW	position caller made no call
+HG03123	AFR/ESN	A1.02/O1	AO	ABO*A1.02/ABO*O.01.24	A1.02/O1	True	ABO*B.01/ABO*O.01.24	B/O1	False	disagree	38	44.59	0.472	A	A1	REVIEW	methods disagree: read-level AO ABO*A1.02/ABO*O.01.24, position BO ABO*B.01/ABO*O.01.24
+HG03129	AFR/ESN	O1/O1	OO	ABO*O.01.24/ABO*O.01.28	O1/O1	True	same as read-level	O1/O1	True	agree	105	231.97	0.455	O		PASS	
 HG03157	AFR/ESN	O1/O1	OO	ABO*O.01.02/ABO*O.01.09	O1/O1	True	same as read-level	O1/O1	True	agree	55	71.62	0.377	O		REVIEW	haplotype differs from its ISBT allele at known site(s): ABO*O.01.02 at c.681 A>G (possible new allele)
-HG03160	AFR/ESN	A2/B	AB	ABO*A2.01/ABO*B.01	A2/B	True	same as read-level	A2/B	True	agree	53	22.41	0.489	AB	A2B	PASS	
-HG03166	AFR/ESN	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	same as read-level	A1/O1	True	agree	71	30.38	0.429	A	A1	PASS	
-HG03352	AFR/ESN	A2/O1	AO	ABO*A2.01/ABO*O.01.01	A2/O1	True	same as read-level	A2/O1	True	agree	55	23.95	0.426	A	A2	PASS	
+HG03160	AFR/ESN	A2/B	AB	ABO*A2.01/ABO*B.01	A2/B	True	ABO*A2.01/ABO*B.01	A2/B	True	agree	53	22.41	0.489	AB	A2B	PASS	
+HG03166	AFR/ESN	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	ABO*A1.01/ABO*O.01.01	A1/O1	True	agree	71	30.38	0.429	A	A1	PASS	
+HG03352	AFR/ESN	A2/O1	AO	ABO*A2.01/ABO*O.01.01	A2/O1	True	ABO*A2.01/ABO*O.01	A2/O1	True	agree	55	23.95	0.426	A	A2	PASS	
 HG03367	AFR/ESN	B/O1	BO	ABO*B.01/ABO*O.01.01	B/O1	True	same as read-level	B/O1	True	agree	74	64.79	0.475	B		PASS	
 HG03514	AFR/ESN	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	same as read-level	B/O1	True	agree	147	79.25	0.48	B		REVIEW	haplotype differs from its ISBT allele at known site(s): ABO*O.01.02 at c.681 A>G (possible new allele)
-HG02594	AFR/GWD	A1.02/O1	AO	ABO*A1.02/ABO*O.01.05	A1.02/O1	True	same as read-level	A1.02/O1	True	agree	49	34.13	0.424	A	A1	PASS	
-HG02763	AFR/GWD	A1.02/O1	AO	ABO*A1.02/ABO*O.01.02	A1.02/O1	True	same as read-level	A1.02/O1	True	agree	85	87.95	0.451	A	A1	REVIEW	haplotype differs from its ISBT allele at known site(s): ABO*O.01.02 at c.681 A>G (possible new allele)
-HG02772	AFR/GWD	A1.02/O1	AO	ABO*A1.02/ABO*O.01.01	A1.02/O1	True	same as read-level	A1.02/O1	True	agree	92	64.62	0.5	A	A1	PASS	
+HG02594	AFR/GWD	A1.02/O1	AO	ABO*A1.02/ABO*O.01.05	A1.02/O1	True	ABO*A1.02/ABO*O.01.05	A1.02/O1	True	agree	49	34.13	0.424	A	A1	PASS	
+HG02763	AFR/GWD	A1.02/O1	AO	ABO*A1.02/ABO*O.01.02	A1.02/O1	True	ABO*A1.02/ABO*O.01	A1.02/O1	True	agree	85	87.95	0.451	A	A1	REVIEW	haplotype differs from its ISBT allele at known site(s): ABO*O.01.02 at c.681 A>G (possible new allele)
+HG02772	AFR/GWD	A1.02/O1	AO	ABO*A1.02/ABO*O.01.01	A1.02/O1	True	ABO*A1.02/ABO*O.01.01	A1.02/O1	True	agree	92	64.62	0.5	A	A1	PASS	
 HG02810	AFR/GWD	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	same as read-level	B/O1	True	agree	67	58.94	0.492	B		REVIEW	haplotype differs from its ISBT allele at known site(s): ABO*O.01.02 at c.189 T>C, c.681 A>G (possible new allele)
-HG02819	AFR/GWD	O1/O1	OO	ABO*O.01.02/ABO*O.01.09	O1/O1	True	ABO*O.01/ABO*O.01.01	O1/O1	True	disagree	41	92.68	0.474	O		REVIEW	methods disagree: read-level OO ABO*O.01.02/ABO*O.01.09, position OO ABO*O.01/ABO*O.01.01
+HG02819	AFR/GWD	O1/O1	OO	ABO*O.01.02/ABO*O.01.09	O1/O1	True	same as read-level	O1/O1	True	agree	41	92.68	0.474	O		PASS	
 HG02837	AFR/GWD	O1/O1	OO	ABO*O.01.02/ABO*O.01.02	O1/O1	True	ABO*O.01.02/ABO*O.01.36	O1/O1	True	disagree	51	10.42	0.0	O		REVIEW	haplotype differs from its ISBT allele at known site(s): ABO*O.01.02 at c.681 A>G (possible new allele); methods disagree: read-level OO ABO*O.01.02/ABO*O.01.02, position OO ABO*O.01.02/ABO*O.01.36
 HG02840	AFR/GWD	O1/O1	OO	ABO*O.01.01/ABO*O.01.01	O1/O1	True	same as read-level	O1/O1	True	agree	68	26.2	0.0	O		PASS	
 HG02852	AFR/GWD	B/O1	BO	ABO*B.01/ABO*O.01.01	B/O1	True	same as read-level	B/O1	True	agree	55	35.39	0.417	B		PASS	
-HG02854	AFR/GWD	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	same as read-level	A1/O1	True	agree	44	22.99	0.455	A	A1	PASS	
+HG02854	AFR/GWD	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	ABO*A1.01/ABO*O.01	A1/O1	True	agree	44	22.99	0.455	A	A1	PASS	
 HG02860	AFR/GWD	O1/O1	OO	ABO*O.01.02/ABO*O.01.09	O1/O1	True	same as read-level	O1/O1	True	agree	113	119.47	0.402	O		REVIEW	haplotype differs from its ISBT allele at known site(s): ABO*O.01.02 at c.189 T>C, c.529 G>A, c.681 A>G (possible new allele)
 HG02861	AFR/GWD	B/O1	BO	ABO*B.01/ABO*O.01.67	B/O1	True	same as read-level	B/O1	True	agree	59	55.98	0.429	B		PASS	
 HG02884	AFR/GWD	O1/O1	OO	ABO*O.01.01/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	72	44.79	0.42	O		PASS	
 HG02885	AFR/GWD	B/O1	BO	ABO*B.01/ABO*O.01.09	B/O1	True	same as read-level	B/O1	True	agree	69	50.1	0.464	B		PASS	
-HG02887	AFR/GWD	A2/O1	AO	ABO*A2.01/ABO*O.01.01	A2/O1	True	same as read-level	A2/O1	True	agree	82	34.95	0.476	A	A2	PASS	
+HG02887	AFR/GWD	A2/O1	AO	ABO*A2.01/ABO*O.01.01	A2/O1	True	ABO*A2.01/ABO*O.01.01	A2/O1	True	agree	82	34.95	0.476	A	A2	PASS	
 HG02891	AFR/GWD	B/O1	BO	ABO*B.01/ABO*O.01.83	B/O1	True	same as read-level	B/O1	True	agree	59	46.52	0.39	B		PASS	
-HG03027	AFR/GWD	A1.02/O1	AO	ABO*A1.02/ABO*O.01.67	A1.02/O1	True	same as read-level	A1.02/O1	True	agree	51	52.91	0.44	A	A1	PASS	
-HG03045	AFR/GWD	O1/O1	OO	ABO*O.01.01/ABO*O.01.09	O1/O1	True	ABO*O.01.01/ABO*O.01.01	O1/O1	True	disagree	43	40.55	0.423	O		REVIEW	methods disagree: read-level OO ABO*O.01.01/ABO*O.01.09, position OO ABO*O.01.01/ABO*O.01.01
-HG03538	AFR/GWD	O1/O1	OO	ABO*O.01.09/ABO*O.01.67	O1/O1	True	ABO*O.01.01/ABO*O.01.01	O1/O1	True	disagree	31	72.19	0.484	O		REVIEW	methods disagree: read-level OO ABO*O.01.09/ABO*O.01.67, position OO ABO*O.01.01/ABO*O.01.01
+HG03027	AFR/GWD	A1.02/O1	AO	ABO*A1.02/ABO*O.01.67	A1.02/O1	True	ABO*A1.02/ABO*O.01.67	A1.02/O1	True	agree	51	52.91	0.44	A	A1	PASS	
+HG03045	AFR/GWD	O1/O1	OO	ABO*O.01.01/ABO*O.01.09	O1/O1	True	same as read-level	O1/O1	True	agree	43	40.55	0.423	O		PASS	
+HG03538	AFR/GWD	O1/O1	OO	ABO*O.01.09/ABO*O.01.67	O1/O1	True	same as read-level	O1/O1	True	agree	31	72.19	0.484	O		PASS	
 NA19038	AFR/LWK	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	same as read-level	B/O1	True	agree	55	59.96	0.481	B		REVIEW	haplotype differs from its ISBT allele at known site(s): ABO*O.01.02 at c.681 A>G (possible new allele)
-NA19404	AFR/LWK	O1/O1	OO	ABO*O.01.02/ABO*O.01.24[+c.220C>T]	O1/O1	True	no call		False	no position call	52	182.07	0.304	O		REVIEW	haplotype differs from its ISBT allele at known site(s): ABO*O.01.02 at c.46 G>A, c.189 T>C, c.681 A>G (possible new allele); position caller made no call
-NA19429	AFR/LWK	A1/O1	AO	ABO*A1.01/ABO*O.01.05	A1/O1	True	same as read-level	A1/O1	True	agree	52	35.05	0.375	A	A1	PASS	
-HG03055	AFR/MSL	A1.02/O1	AO	ABO*A1.02/ABO*O.01.09	A1.02/O1	True	same as read-level	A1.02/O1	True	agree	40	50.88	0.387	A	A1	PASS	
-HG03066	AFR/MSL	O1/O1	OO	ABO*O.01.02/ABO*O.01.09	O1/O1	True	ABO*O.01.01/ABO*O.01.01	O1/O1	True	disagree	38	72.2	0.486	O		REVIEW	haplotype differs from its ISBT allele at known site(s): ABO*O.01.02 at c.46 G>A, c.189 T>C, c.681 A>G (possible new allele); methods disagree: read-level OO ABO*O.01.02/ABO*O.01.09, position OO ABO*O.01.01/ABO*O.01.01
-HG03079	AFR/MSL	O1/O1	OO	ABO*O.01.09/ABO*O.01.82	O1/O1	True	ABO*O.01.01/ABO*O.01.01	O1/O1	True	disagree	30	60.03	0.481	O		REVIEW	methods disagree: read-level OO ABO*O.01.09/ABO*O.01.82, position OO ABO*O.01.01/ABO*O.01.01
+NA19404	AFR/LWK	O1/O1	OO	ABO*O.01.02/ABO*O.01.24	O1/O1	True	same as read-level	O1/O1	True	agree	52	239.24	0.333	O		REVIEW	haplotype differs from its ISBT allele at known site(s): ABO*O.01.02 at c.46 G>A, c.189 T>C, c.681 A>G (possible new allele)
+NA19429	AFR/LWK	A1/O1	AO	ABO*A1.01/ABO*O.01.05	A1/O1	True	ABO*A1.01/ABO*O.01.05	A1/O1	True	agree	52	35.05	0.375	A	A1	PASS	
+HG03055	AFR/MSL	A1.02/O1	AO	ABO*A1.02/ABO*O.01.09	A1.02/O1	True	ABO*A1.02/ABO*O.01	A1.02/O1	True	agree	40	50.88	0.387	A	A1	PASS	
+HG03066	AFR/MSL	O1/O1	OO	ABO*O.01.02/ABO*O.01.09	O1/O1	True	same as read-level	O1/O1	True	agree	38	72.2	0.486	O		REVIEW	haplotype differs from its ISBT allele at known site(s): ABO*O.01.02 at c.46 G>A, c.189 T>C, c.681 A>G (possible new allele)
+HG03079	AFR/MSL	O1/O1	OO	ABO*O.01.09/ABO*O.01.82	O1/O1	True	same as read-level	O1/O1	True	agree	30	60.03	0.481	O		PASS	
 HG03224	AFR/MSL	O1/O1	OO	ABO*O.01.01/ABO*O.01.09	O1/O1	True	same as read-level	O1/O1	True	agree	139	80.57	0.418	O		PASS	
 HG03382	AFR/MSL	O1/O1	OO	ABO*O.01.02/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	138	66.59	0.0	O		PASS	
 HG03385	AFR/MSL	O1/O1	OO	ABO*O.01.02/ABO*O.01.09	O1/O1	True	same as read-level	O1/O1	True	agree	57	182.53	0.446	O		REVIEW	haplotype differs from its ISBT allele at known site(s): ABO*O.01.02 at c.681 A>G (possible new allele)
-HG03433	AFR/MSL	B/O1	BO	ABO*B.01/ABO*O.01.24[+c.220C>T]	B/O1	True	no call		False	no position call	46	32.8	0.375	B		REVIEW	position caller made no call
+HG03433	AFR/MSL	B/O1	BO	ABO*B.01/ABO*O.01.24	B/O1	True	same as read-level	B/O1	True	agree	46	33.18	0.375	B		PASS	
 HG03436	AFR/MSL	O1/O1	OO	ABO*O.01.02/ABO*O.01.05	O1/O1	True	same as read-level	O1/O1	True	agree	54	123.09	0.408	O		PASS	
 HG03464	AFR/MSL	B/O1	BO	ABO*B.01/ABO*O.01.09	B/O1	True	same as read-level	B/O1	True	agree	88	61.91	0.464	B		PASS	
-HG03472	AFR/MSL	O1/O1	OO	ABO*O.01.01/ABO*O.01.09	O1/O1	True	ABO*O.01.01/ABO*O.01.01	O1/O1	True	disagree	30	34.51	0.28	O		REVIEW	methods disagree: read-level OO ABO*O.01.01/ABO*O.01.09, position OO ABO*O.01.01/ABO*O.01.01
+HG03472	AFR/MSL	O1/O1	OO	ABO*O.01.01/ABO*O.01.09	O1/O1	True	same as read-level	O1/O1	True	agree	30	34.51	0.28	O		PASS	
 HG03478	AFR/MSL	O1/O1	OO	ABO*O.01.01/ABO*O.01.09	O1/O1	True	same as read-level	O1/O1	True	agree	69	52.34	0.439	O		PASS	
 HG03575	AFR/MSL	O1/O1	OO	ABO*O.01.02/ABO*O.01.09	O1/O1	True	same as read-level	O1/O1	True	agree	70	109.69	0.391	O		REVIEW	haplotype differs from its ISBT allele at known site(s): ABO*O.01.02 at c.681 A>G (possible new allele)
 HG03583	AFR/MSL	O1/O1	OO	ABO*O.01.02/ABO*O.01.67	O1/O1	True	same as read-level	O1/O1	True	agree	110	21.68	0.457	O		REVIEW	novel variants: c.45C>T
-NA19238	AFR/YRI	O1/O1	OO	ABO*O.01.02/ABO*O.01.24[+c.220C>T]	O1/O1	True	no call		False	no position call	50	128.33	0.243	O		REVIEW	haplotype differs from its ISBT allele at known site(s): ABO*O.01.02 at c.681 A>G (possible new allele); position caller made no call
-HG01113	AMR/CLM	A1/O1	AO	ABO*A1.01/ABO*O.01.68	A1/O1	True	same as read-level	A1/O1	True	agree	62	52.9	0.466	A	A1	PASS	
+NA19238	AFR/YRI	O1/O1	OO	ABO*O.01.02/ABO*O.01.24	O1/O1	True	same as read-level	O1/O1	True	agree	50	168.74	0.31	O		REVIEW	haplotype differs from its ISBT allele at known site(s): ABO*O.01.02 at c.681 A>G (possible new allele)
+HG01113	AMR/CLM	A1/O1	AO	ABO*A1.01/ABO*O.01.68	A1/O1	True	ABO*A1.01/ABO*O.01.68	A1/O1	True	agree	62	52.9	0.466	A	A1	PASS	
 HG01125	AMR/CLM	O1/O1	OO	ABO*O.01.01/ABO*O.01.09	O1/O1	True	same as read-level	O1/O1	True	agree	62	44.1	0.415	O		PASS	
 HG01250	AMR/CLM	O1/O1	OO	ABO*O.01.02/ABO*O.01.26	O1/O1	True	same as read-level	O1/O1	True	agree	52	157.18	0.423	O		PASS	
 HG01251	AMR/CLM	O1/O1	OO	ABO*O.01.01/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	59	37.97	0.426	O		PASS	
-HG01258	AMR/CLM	A1/A1	AA	ABO*A1.01/ABO*A1.01	A1/A1	True	same as read-level	A1/A1	True	agree	69	25.3	0.0	A1	A1	PASS	
+HG01258	AMR/CLM	A1/A1	AA	ABO*A1.01/ABO*A1.01	A1/A1	True	ABO*A1.01/ABO*A1.01	A1/A1	True	agree	69	25.3	0.0	A1	A1	PASS	
 HG01260	AMR/CLM	B/O1	BO	ABO*B.01/ABO*O.01.01	B/O1	True	same as read-level	B/O1	True	agree	47	41.24	0.429	B		PASS	
-HG01271	AMR/CLM	A1/A1	AA	ABO*A1.01/ABO*A1.01	A1/A1	True	same as read-level	A1/A1	True	agree	51	19.79	0.0	A1	A1	PASS	
+HG01271	AMR/CLM	A1/A1	AA	ABO*A1.01/ABO*A1.01	A1/A1	True	ABO*A1.01/ABO*A1.01	A1/A1	True	agree	51	19.79	0.0	A1	A1	PASS	
 HG01277	AMR/CLM	O1/O1	OO	ABO*O.01.01/ABO*O.01.12-like	O1/O1	True	same as read-level	O1/O1	True	agree	75	64.82	0.472	O		PASS	
-HG01342	AMR/CLM	A1/O1	AO	ABO*A1.01/ABO*O.01.02	A1/O1	True	same as read-level	A1/O1	True	agree	74	44.47	0.471	A	A1	PASS	
+HG01342	AMR/CLM	A1/O1	AO	ABO*A1.01/ABO*O.01.02	A1/O1	True	ABO*A1.01/ABO*O.01.02	A1/O1	True	agree	74	44.47	0.471	A	A1	PASS	
 HG01435	AMR/CLM	O1/O1	OO	ABO*O.01.01/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	46	32.39	0.465	O		PASS	
-HG01461	AMR/CLM	O1/O1	OO	ABO*O.01.02/ABO*O.01.09	O1/O1	True	ABO*O.01/ABO*O.01.01	O1/O1	True	disagree	51	86.82	0.489	O		REVIEW	methods disagree: read-level OO ABO*O.01.02/ABO*O.01.09, position OO ABO*O.01/ABO*O.01.01
+HG01461	AMR/CLM	O1/O1	OO	ABO*O.01.02/ABO*O.01.09	O1/O1	True	same as read-level	O1/O1	True	agree	51	86.82	0.489	O		PASS	
 HG01485	AMR/CLM	O1/O1	OO	ABO*O.01.02/ABO*O.01.67	O1/O1	True	same as read-level	O1/O1	True	agree	60	42.31	0.273	O		REVIEW	haplotype differs from its ISBT allele at known site(s): ABO*O.01.02 at c.681 A>G, c.1054 C>T (possible new allele)
 HG01893	AMR/PEL	O1/O1	OO	ABO*O.01.01/ABO*O.01.75	O1/O1	True	same as read-level	O1/O1	True	agree	50	23.56	0.372	O		PASS	
 HG01920	AMR/PEL	O1/O1	OO	ABO*O.01.02/ABO*O.01.75	O1/O1	True	same as read-level	O1/O1	True	agree	63	68.28	0.444	O		PASS	
 HG01970	AMR/PEL	O1/O1	OO	ABO*O.01.02/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	69	38.63	0.0	O		PASS	
-HG01973	AMR/PEL	A1/O1	AO	ABO*A1.01/ABO*O.01.02	A1/O1	True	same as read-level	A1/O1	True	agree	78	56.19	0.453	A	A1	PASS	
+HG01973	AMR/PEL	A1/O1	AO	ABO*A1.01/ABO*O.01.02	A1/O1	True	ABO*A1.01/ABO*O.01.02	A1/O1	True	agree	78	56.19	0.453	A	A1	PASS	
 HG02301	AMR/PEL	O1/O1	OO	ABO*O.01.01/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	78	43.86	0.5	O		PASS	
-HG00553	AMR/PUR	A1/O1	AO	ABO*A1.01/ABO*O.01.13	A1/O1	True	same as read-level	A1/O1	True	agree	40	29.41	0.37	A	A1	PASS	
-HG00731	AMR/PUR	A2/O1	AO	ABO*A2.01/ABO*O.01.01	A2/O1	True	same as read-level	A2/O1	True	agree	63	21.2	0.425	A	A2	PASS	
-HG00742	AMR/PUR	A1/O2	AO	ABO*A1.01/ABO*O.02.01	A1/O2	True	same as read-level	A1/O2	True	agree	54	26.52	0.435	A	A1	PASS	
+HG00553	AMR/PUR	A1/O1	AO	ABO*A1.01/ABO*O.01.13	A1/O1	True	ABO*A1.01/ABO*O.01	A1/O1	True	agree	40	29.41	0.37	A	A1	PASS	
+HG00731	AMR/PUR	A2/O1	AO	ABO*A2.01/ABO*O.01.01	A2/O1	True	ABO*A2.01/ABO*O.01.01	A2/O1	True	agree	63	21.2	0.425	A	A2	PASS	
+HG00742	AMR/PUR	A1/O2	AO	ABO*A1.01/ABO*O.02.01	A1/O2	True	ABO*A1.01/ABO*O.02	A1/O2	True	agree	54	26.52	0.435	A	A1	PASS	
 HG01052	AMR/PUR	O1/O1	OO	ABO*O.01.02/ABO*O.01.27	O1/O1	True	same as read-level	O1/O1	True	agree	43	132.57	0.39	O		PASS	
 HG01061	AMR/PUR	O1/O2	OO	ABO*O.01.29/ABO*O.02.01	O1/O2	True	same as read-level	O1/O2	True	agree	40	113.18	0.475	O		PASS	
 HG01063	AMR/PUR	O1/O1	OO	ABO*O.01.01/ABO*O.01.67	O1/O1	True	same as read-level	O1/O1	True	agree	51	32.38	0.5	O		PASS	
 HG01088	AMR/PUR	O1/O1	OO	ABO*O.01.01/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	71	64.76	0.354	O		PASS	
-HG01170	AMR/PUR	O1/O1	OO	ABO*O.01.26/ABO*O.01.67	O1/O1	True	ABO*O.01.01/ABO*O.01.67	O1/O1	True	disagree	46	65.36	0.349	O		REVIEW	methods disagree: read-level OO ABO*O.01.26/ABO*O.01.67, position OO ABO*O.01.01/ABO*O.01.67
-HG01173	AMR/PUR	A2/O1	AO	ABO*A2.01/ABO*O.01.67	A2/O1	True	same as read-level	A2/O1	True	agree	70	34.88	0.429	A	A2	PASS	
+HG01170	AMR/PUR	O1/O1	OO	ABO*O.01.26/ABO*O.01.67	O1/O1	True	same as read-level	O1/O1	True	agree	46	65.36	0.349	O		PASS	
+HG01173	AMR/PUR	A2/O1	AO	ABO*A2.01/ABO*O.01.67	A2/O1	True	ABO*A2.01/ABO*O.01.67	A2/O1	True	agree	70	34.88	0.429	A	A2	PASS	
 HG01190	AMR/PUR	O1/O1	OO	ABO*O.01.01/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	52	26.5	0.438	O		PASS	
-HG01200	AMR/PUR	A1/A2	AA	ABO*A1.01/ABO*A2.01	A1/A2	True	same as read-level	A1/A2	True	agree	49	17.65	0.5	A	A1	PASS	
+HG01200	AMR/PUR	A1/A2	AA	ABO*A1.01/ABO*A2.01	A1/A2	True	ABO*A1.01/ABO*A2.01	A1/A2	True	agree	49	17.65	0.5	A	A1	PASS	
 HG01204	AMR/PUR	O1/O1	OO	ABO*O.01.01/ABO*O.01.75	O1/O1	True	same as read-level	O1/O1	True	agree	65	70.09	0.419	O		PASS	
-HG01303	AMR/PUR	A2/O1	AO	ABO*A2.01/ABO*O.01.02	A2/O1	True	same as read-level	A2/O1	True	agree	112	30.73	0.455	A	A2	PASS	
+HG01303	AMR/PUR	A2/O1	AO	ABO*A2.01/ABO*O.01.02	A2/O1	True	ABO*A2.01/ABO*O.01.02	A2/O1	True	agree	112	30.73	0.455	A	A2	PASS	
 HG01305	AMR/PUR	O1/O2	OO	ABO*O.01.02/ABO*O.02.01	O1/O2	True	same as read-level	O1/O2	True	agree	60	179.88	0.379	O		PASS	
-HG01323	AMR/PUR	A2/B	AB	ABO*A2.01/ABO*B.01	A2/B	True	same as read-level	A2/B	True	agree	65	26.57	0.476	AB	A2B	PASS	
+HG01323	AMR/PUR	A2/B	AB	ABO*A2.01/ABO*B.01	A2/B	True	ABO*A2.01/ABO*B.01	A2/B	True	agree	65	26.57	0.476	AB	A2B	PASS	
 HG01326	AMR/PUR	O1/O1	OO	ABO*O.01.02/ABO*O.01.75	O1/O1	True	same as read-level	O1/O1	True	agree	109	112.71	0.413	O		PASS	
 HG01402	AMR/PUR	O1/O1	OO	ABO*O.01.02/ABO*O.01.12-like	O1/O1	True	same as read-level	O1/O1	True	agree	59	46.25	0.435	O		PASS	
-HG01405	AMR/PUR	A2/O1	AO	ABO*A2.01/ABO*O.01.68	A2/O1	True	same as read-level	A2/O1	True	agree	77	33.5	0.426	A	A2	PASS	
+HG01405	AMR/PUR	A2/O1	AO	ABO*A2.01/ABO*O.01.68	A2/O1	True	ABO*A2.01/ABO*O.01.68	A2/O1	True	agree	77	33.5	0.426	A	A2	PASS	
 HG01413	AMR/PUR	O1/O1	OO	ABO*O.01.01/ABO*O.01.75	O1/O1	True	same as read-level	O1/O1	True	agree	90	65.41	0.488	O		PASS	
 HG01795	EAS/CDX	O1/O1	OO	ABO*O.01.01/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	66	37.66	0.466	O		PASS	
 HG01802	EAS/CDX	O1/O1	OO	ABO*O.01.01/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	56	44.2	0.472	O		PASS	
@@ -95,19 +95,19 @@ HG01804	EAS/CDX	O1/O1	OO	ABO*O.01.01/ABO*O.01.01	O1/O1	True	same as read-level	O
 HG01808	EAS/CDX	B/O1	BO	ABO*B.01/ABO*O.01.01	B/O1	True	same as read-level	B/O1	True	agree	78	58.62	0.455	B		PASS	
 HG01811	EAS/CDX	B/O1	BO	ABO*B.01/ABO*O.01.04	B/O1	True	same as read-level	B/O1	True	agree	56	56.63	0.478	B		PASS	
 HG01816	EAS/CDX	B/O1	BO	ABO*B.01/ABO*O.01.01	B/O1	True	same as read-level	B/O1	True	agree	45	37.67	0.472	B		PASS	
-HG02179	EAS/CDX	A1.02/O1	AO	ABO*A1.02/ABO*O.01.01	A1.02/O1	True	same as read-level	A1.02/O1	True	agree	55	51.12	0.432	A	A1	PASS	
+HG02179	EAS/CDX	A1.02/O1	AO	ABO*A1.02/ABO*O.01.01	A1.02/O1	True	ABO*A1.02/ABO*O.01	A1.02/O1	True	agree	55	51.12	0.432	A	A1	PASS	
 HG02181	EAS/CDX	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	same as read-level	B/O1	True	agree	41	38.33	0.475	B		REVIEW	novel variants: c.49C>T
 HG02186	EAS/CDX	O1/O1	OO	ABO*O.01.01/ABO*O.01.01	O1/O1	True	same as read-level	O1/O1	True	agree	39	10.8	0.0	O		PASS	
-HG02187	EAS/CDX	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	ABO*B.01/ABO*O.01.01	B/O1	True	disagree	37	29.5	0.382	B		REVIEW	methods disagree: read-level BO ABO*B.01/ABO*O.01.02, position BO ABO*B.01/ABO*O.01.01
+HG02187	EAS/CDX	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	same as read-level	B/O1	True	agree	37	29.5	0.382	B		PASS	
 HG02351	EAS/CDX	B/O1	BO	ABO*B.01/ABO*O.01.01	B/O1	True	same as read-level	B/O1	True	agree	48	38.16	0.424	B		PASS	
-HG02353	EAS/CDX	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	same as read-level	A1/O1	True	agree	69	20.99	0.452	A	A1	PASS	
+HG02353	EAS/CDX	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	ABO*A1.01/ABO*O.01.01	A1/O1	True	agree	69	20.99	0.452	A	A1	PASS	
 HG02356	EAS/CDX	O1/O1	OO	ABO*O.01.01/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	51	47.11	0.447	O		PASS	
 HG02374	EAS/CDX	O1/O1	OO	ABO*O.01.01/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	72	41.56	0.485	O		PASS	
-HG02380	EAS/CDX	A1.02/A1.02	AA	ABO*A1.02/ABO*A1.02	A1.02/A1.02	True	same as read-level	A1.02/A1.02	True	agree	97	38.67	0.0	A1.02	A1	PASS	
+HG02380	EAS/CDX	A1.02/A1.02	AA	ABO*A1.02/ABO*A1.02	A1.02/A1.02	True	ABO*A1.02/ABO*A1.02	A1.02/A1.02	True	agree	97	38.67	0.0	A1.02	A1	PASS	
 HG02394	EAS/CDX	O1/O1	OO	ABO*O.01.02/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	104	55.12	0.0	O		PASS	
-HG00463	EAS/CHS	A1.02/O1	AO	ABO*A1.02/ABO*O.01.01	A1.02/O1	True	same as read-level	A1.02/O1	True	agree	89	62.91	0.491	A	A1	PASS	
-HG00513	EAS/CHS	A1.02/B	AB	ABO*A1.02/ABO*B.01	A1.02/B	True	same as read-level	A1.02/B	True	agree	54	29.21	0.471	AB	A1B	PASS	
-HG00533	EAS/CHS	A1.02/A1.02	AA	ABO*A1.02/ABO*A1.02	A1.02/A1.02	True	same as read-level	A1.02/A1.02	True	agree	72	28.86	0.0	A1.02	A1	PASS	
+HG00463	EAS/CHS	A1.02/O1	AO	ABO*A1.02/ABO*O.01.01	A1.02/O1	True	ABO*A1.02/ABO*O.01.01	A1.02/O1	True	agree	89	62.91	0.491	A	A1	PASS	
+HG00513	EAS/CHS	A1.02/B	AB	ABO*A1.02/ABO*B.01	A1.02/B	True	ABO*A1.02/ABO*B.01	A1.02/B	True	agree	54	29.21	0.471	AB	A1B	PASS	
+HG00533	EAS/CHS	A1.02/A1.02	AA	ABO*A1.02/ABO*A1.02	A1.02/A1.02	True	ABO*A1.02/ABO*A1.02	A1.02/A1.02	True	agree	72	28.86	0.0	A1.02	A1	PASS	
 HG00556	EAS/CHS	B/O1	BO	ABO*B.01/ABO*O.01.01	B/O1	True	same as read-level	B/O1	True	agree	68	45.86	0.49	B		PASS	
 HG00581	EAS/CHS	B/O1	BO	ABO*BW.14/ABO*O.01.01	B/O1	True	ABO*B.01/ABO*O.01.01	B/O1	True	disagree	56	47.07	0.474	B		REVIEW	methods disagree: read-level BO ABO*BW.14/ABO*O.01.01, position BO ABO*B.01/ABO*O.01.01
 HG00590	EAS/CHS	B/O1	BO	ABO*B.01/ABO*O.01.01	B/O1	True	same as read-level	B/O1	True	agree	56	47.17	0.477	B		PASS	
@@ -122,100 +122,100 @@ HG01841	EAS/KHV	O1/O1	OO	ABO*O.01.01/ABO*O.01.01	O1/O1	True	same as read-level	O
 HG01842	EAS/KHV	O1/O1	OO	ABO*O.01.01/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	39	20.61	0.371	O		PASS	
 HG01845	EAS/KHV	B/O1	BO	ABO*B.01/ABO*O.01.01	B/O1	True	same as read-level	B/O1	True	agree	46	41.24	0.457	B		PASS	
 HG01850	EAS/KHV	O1/O1	OO	ABO*O.01.02/ABO*O.01.83[+c.189C>T;+c.220C>T]	O1/O1	True	same as read-level	O1/O1	True	agree	49	110.0	0.439	O		PASS	
-HG01852	EAS/KHV	A1/O1	AO	ABO*A1.01/ABO*O.01.02	A1/O1	True	same as read-level	A1/O1	True	agree	44	44.17	0.465	A	A1	PASS	
+HG01852	EAS/KHV	A1/O1	AO	ABO*A1.01/ABO*O.01.02	A1/O1	True	ABO*A1.01/ABO*O.01	A1/O1	True	agree	44	44.17	0.465	A	A1	PASS	
 HG01855	EAS/KHV	O1/O1	OO	ABO*O.01.01/ABO*O.01.01	O1/O1	True	same as read-level	O1/O1	True	agree	49	21.82	0.0	O		PASS	
 HG01857	EAS/KHV	O1/O1	OO	ABO*O.01.01/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	63	58.88	0.475	O		PASS	
 HG01860	EAS/KHV	B/O1	BO	ABO*B.01/ABO*O.01.01	B/O1	True	same as read-level	B/O1	True	agree	79	52.96	0.491	B		PASS	
 HG01861	EAS/KHV	B/B	BB	ABO*B.01/ABO*B.01	B/B	True	same as read-level	B/B	True	agree	86	28.34	0.0	B		PASS	
 HG01867	EAS/KHV	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	same as read-level	B/O1	True	agree	57	67.78	0.346	B		PASS	
-HG01869	EAS/KHV	A1.02/O1	AO	ABO*A1.02/ABO*O.01.01	A1.02/O1	True	same as read-level	A1.02/O1	True	agree	44	31.7	0.419	A	A1	PASS	
+HG01869	EAS/KHV	A1.02/O1	AO	ABO*A1.02/ABO*O.01.01	A1.02/O1	True	ABO*A1.02/ABO*O.01	A1.02/O1	True	agree	44	31.7	0.419	A	A1	PASS	
 HG02024	EAS/KHV	O1/O1	OO	ABO*O.01.02/ABO*O.01.02	O1/O1	True	ABO*O.01.02/ABO*O.01.36	O1/O1	True	disagree	71	17.2	0.0	O		REVIEW	methods disagree: read-level OO ABO*O.01.02/ABO*O.01.02, position OO ABO*O.01.02/ABO*O.01.36
-HG02025	EAS/KHV	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	ABO*B.01/ABO*O.01.01	B/O1	True	disagree	33	44.22	0.406	B		REVIEW	methods disagree: read-level BO ABO*B.01/ABO*O.01.02, position BO ABO*B.01/ABO*O.01.01
+HG02025	EAS/KHV	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	same as read-level	B/O1	True	agree	33	44.22	0.406	B		PASS	
 HG02026	EAS/KHV	O1/O1	OO	ABO*O.01.02/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	50	26.93	0.0	O		PASS	
 HG02035	EAS/KHV	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	same as read-level	B/O1	True	agree	56	32.44	0.472	B		PASS	
 HG02086	EAS/KHV	O1/O1	OO	ABO*O.01.01/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	61	33.07	0.426	O		PASS	
-HG02088	EAS/KHV	A1.02/O1	AO	ABO*A1.02/ABO*O.01.02	A1.02/O1	True	same as read-level	A1.02/O1	True	agree	105	97.26	0.46	A	A1	PASS	
-HG02134	EAS/KHV	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	ABO*B.01/ABO*O.01.01	B/O1	True	disagree	37	17.74	0.353	B		REVIEW	methods disagree: read-level BO ABO*B.01/ABO*O.01.02, position BO ABO*B.01/ABO*O.01.01
+HG02088	EAS/KHV	A1.02/O1	AO	ABO*A1.02/ABO*O.01.02	A1.02/O1	True	ABO*A1.02/ABO*O.01.02	A1.02/O1	True	agree	105	97.26	0.46	A	A1	PASS	
+HG02134	EAS/KHV	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	same as read-level	B/O1	True	agree	37	17.74	0.353	B		PASS	
 HG02140	EAS/KHV	O1/O1	OO	ABO*O.01.01/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	58	52.68	0.464	O		PASS	
 HG02141	EAS/KHV	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	same as read-level	B/O1	True	agree	56	58.94	0.442	B		PASS	
 HG00171	EUR/FIN	B/O1	BO	ABO*B.01/ABO*O.01.01	B/O1	True	same as read-level	B/O1	True	agree	43	29.46	0.417	B		PASS	
-HG00277	EUR/FIN	A2/B	AB	ABO*A2.01/ABO*B.01	A2/B	True	same as read-level	A2/B	True	agree	73	28.12	0.431	AB	A2B	PASS	
-HG00285	EUR/FIN	A1/A1	AA	ABO*A1.01/ABO*A1.01	A1/A1	True	same as read-level	A1/A1	True	agree	59	21.82	0.0	A1	A1	PASS	
-HG00304	EUR/FIN	A2/O1	AO	ABO*A2.01/ABO*O.01.02	A2/O1	True	same as read-level	A2/O1	True	agree	40	29.48	0.385	A	A2	PASS	
-HG00318	EUR/FIN	A1/B	AB	ABO*A1.01/ABO*B.01	A1/B	True	same as read-level	A1/B	True	agree	89	58.0	0.419	AB	A1B	PASS	
+HG00277	EUR/FIN	A2/B	AB	ABO*A2.01/ABO*B.01	A2/B	True	ABO*A2.01/ABO*B.01	A2/B	True	agree	73	28.12	0.431	AB	A2B	PASS	
+HG00285	EUR/FIN	A1/A1	AA	ABO*A1.01/ABO*A1.01	A1/A1	True	ABO*A1.01/ABO*A1.01	A1/A1	True	agree	59	21.82	0.0	A1	A1	PASS	
+HG00304	EUR/FIN	A2/O1	AO	ABO*A2.01/ABO*O.01.02	A2/O1	True	ABO*A2.01/ABO*O.01	A2/O1	True	agree	40	29.48	0.385	A	A2	PASS	
+HG00318	EUR/FIN	A1/B	AB	ABO*A1.01/ABO*B.01	A1/B	True	ABO*A1.01/ABO*B.01	A1/B	True	agree	89	58.0	0.419	AB	A1B	PASS	
 HG00320	EUR/FIN	O1/O2	OO	ABO*O.01.02/ABO*O.02.03	O1/O2	True	same as read-level	O1/O2	True	agree	64	520.99	0.459	O		PASS	
 HG00326	EUR/FIN	O1/O1	OO	ABO*O.01.01/ABO*O.01.26	O1/O1	True	same as read-level	O1/O1	True	agree	69	40.5	0.45	O		PASS	
 HG00372	EUR/FIN	B/B	BB	ABO*B.01/ABO*B.01	B/B	True	same as read-level	B/B	True	agree	73	18.77	0.0	B		PASS	
-HG00382	EUR/FIN	A2/O1	AO	ABO*A2.01/ABO*O.01.12-like	A2/O1	True	same as read-level	A2/O1	True	agree	66	30.73	0.431	A	A2	PASS	
-HG00097	EUR/GBR	A1/A1	AA	ABO*A1.01/ABO*A1.01	A1/A1	True	same as read-level	A1/A1	True	agree	70	20.39	0.0	A1	A1	PASS	
+HG00382	EUR/FIN	A2/O1	AO	ABO*A2.01/ABO*O.01.12-like	A2/O1	True	ABO*A2.01/ABO*O.01	A2/O1	True	agree	66	30.73	0.431	A	A2	PASS	
+HG00097	EUR/GBR	A1/A1	AA	ABO*A1.01/ABO*A1.01	A1/A1	True	ABO*A1.01/ABO*A1.01	A1/A1	True	agree	70	20.39	0.0	A1	A1	PASS	
 HG00102	EUR/GBR	O1/O1	OO	ABO*O.01.01/ABO*O.01.26	O1/O1	True	same as read-level	O1/O1	True	agree	55	28.7	0.462	O		PASS	
-HG00109	EUR/GBR	A2/O1	AO	ABO*A2.01/ABO*O.01.01	A2/O1	True	same as read-level	A2/O1	True	agree	49	18.21	0.432	A	A2	PASS	
-HG00112	EUR/GBR	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	same as read-level	A1/O1	True	agree	51	20.31	0.464	A	A1	PASS	
+HG00109	EUR/GBR	A2/O1	AO	ABO*A2.01/ABO*O.01.01	A2/O1	True	ABO*A2.01/ABO*O.01	A2/O1	True	agree	49	18.21	0.432	A	A2	PASS	
+HG00112	EUR/GBR	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	ABO*A1.01/ABO*O.01	A1/O1	True	agree	51	20.31	0.464	A	A1	PASS	
 HG00113	EUR/GBR	O1/O1	OO	ABO*O.01.01/ABO*O.01.01	O1/O1	True	same as read-level	O1/O1	True	agree	41	11.82	0.0	O		PASS	
 HG00115	EUR/GBR	O1/O1	OO	ABO*O.01.01/ABO*O.01.67	O1/O1	True	same as read-level	O1/O1	True	agree	86	79.51	0.487	O		PASS	
 HG00116	EUR/GBR	O1/O1	OO	ABO*O.01.26/ABO*O.01.26	O1/O1	True	same as read-level	O1/O1	True	agree	73	32.03	0.0	O		PASS	
 HG00119	EUR/GBR	O1/O1	OO	ABO*O.01.01/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	66	61.22	0.476	O		PASS	
 HG00142	EUR/GBR	O1/O2	OO	ABO*O.01.01/ABO*O.02.04	O1/O2	True	same as read-level	O1/O2	True	agree	79	46.89	0.403	O		PASS	
-HG00143	EUR/GBR	A1/O1	AO	ABO*A1.01/ABO*O.01.68	A1/O1	True	same as read-level	A1/O1	True	agree	65	20.46	0.456	A	A1	PASS	
-HG00145	EUR/GBR	A2/B	AB	ABO*A2.06/ABO*B.01	A2/B	True	same as read-level	A2/B	True	agree	91	38.07	0.484	AB	A2B	PASS	
-HG00154	EUR/GBR	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	same as read-level	A1/O1	True	agree	72	19.78	0.395	A	A1	PASS	
+HG00143	EUR/GBR	A1/O1	AO	ABO*A1.01/ABO*O.01.68	A1/O1	True	ABO*A1.01/ABO*O.01	A1/O1	True	agree	65	20.46	0.456	A	A1	PASS	
+HG00145	EUR/GBR	A2/B	AB	ABO*A2.06/ABO*B.01	A2/B	True	ABO*A2.06/ABO*B.01	A2/B	True	agree	91	38.07	0.484	AB	A2B	PASS	
+HG00154	EUR/GBR	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	ABO*A1.01/ABO*O.01.01	A1/O1	True	agree	72	19.78	0.395	A	A1	PASS	
 HG00155	EUR/GBR	O1/O1	OO	ABO*O.01.02/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	47	27.1	0.0	O		PASS	
 HG00160	EUR/GBR	B/O1	BO	ABO*B.01/ABO*O.01.01	B/O1	True	same as read-level	B/O1	True	agree	38	35.66	0.452	B		PASS	
 HG00231	EUR/GBR	O1/O1	OO	ABO*O.01.01/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	80	75.63	0.494	O		PASS	
-HG00234	EUR/GBR	A2/O1	AO	ABO*A2.01/ABO*O.01.01	A2/O1	True	same as read-level	A2/O1	True	agree	53	14.08	0.5	A	A2	PASS	
+HG00234	EUR/GBR	A2/O1	AO	ABO*A2.01/ABO*O.01.01	A2/O1	True	ABO*A2.01/ABO*O.01	A2/O1	True	agree	53	14.08	0.5	A	A2	PASS	
 HG00236	EUR/GBR	O1/O2	OO	ABO*O.01.02/ABO*O.02.01	O1/O2	True	same as read-level	O1/O2	True	agree	50	84.67	0.468	O		PASS	
 HG00237	EUR/GBR	O1/O1	OO	ABO*O.01.02/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	60	25.47	0.0	O		PASS	
-HG00246	EUR/GBR	O1/O1	OO	ABO*O.01.02/ABO*O.01.02	O1/O1	True	ABO*O.01.01/ABO*O.01.01	O1/O1	True	disagree	41	24.02	0.0	O		REVIEW	methods disagree: read-level OO ABO*O.01.02/ABO*O.01.02, position OO ABO*O.01.01/ABO*O.01.01
+HG00246	EUR/GBR	O1/O1	OO	ABO*O.01.02/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	41	24.02	0.0	O		PASS	
 HG00250	EUR/GBR	O1/O1	OO	ABO*O.01.02/ABO*O.01.26	O1/O1	True	same as read-level	O1/O1	True	agree	58	108.07	0.482	O		PASS	
-HG00253	EUR/GBR	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	same as read-level	A1/O1	True	agree	60	21.7	0.429	A	A1	PASS	
+HG00253	EUR/GBR	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	ABO*A1.01/ABO*O.01.01	A1/O1	True	agree	60	21.7	0.429	A	A1	PASS	
 HG00256	EUR/GBR	O1/O1	OO	ABO*O.01.01/ABO*O.01.26	O1/O1	True	same as read-level	O1/O1	True	agree	83	69.4	0.468	O		PASS	
-HG00259	EUR/GBR	A2/O1	AO	ABO*A2.01/ABO*O.01.01	A2/O1	True	same as read-level	A2/O1	True	agree	84	32.03	0.397	A	A2	PASS	
+HG00259	EUR/GBR	A2/O1	AO	ABO*A2.01/ABO*O.01.01	A2/O1	True	ABO*A2.01/ABO*O.01.01	A2/O1	True	agree	84	32.03	0.397	A	A2	PASS	
 HG00262	EUR/GBR	O1/O1	OO	ABO*O.01.01/ABO*O.01.01	O1/O1	True	same as read-level	O1/O1	True	agree	44	19.26	0.0	O		PASS	
-HG00263	EUR/GBR	A2/O1	AO	ABO*A2.01/ABO*O.01.01	A2/O1	True	same as read-level	A2/O1	True	agree	57	21.34	0.444	A	A2	PASS	
+HG00263	EUR/GBR	A2/O1	AO	ABO*A2.01/ABO*O.01.01	A2/O1	True	ABO*A2.01/ABO*O.01.01	A2/O1	True	agree	57	21.34	0.444	A	A2	PASS	
 HG00264	EUR/GBR	O1/O1	OO	ABO*O.01.01/ABO*O.01.01	O1/O1	True	same as read-level	O1/O1	True	agree	98	25.18	0.0	O		PASS	
 HG01334	EUR/GBR	O1/O1	OO	ABO*O.01.01/ABO*O.01.01	O1/O1	True	same as read-level	O1/O1	True	agree	66	20.16	0.0	O		PASS	
-HG01515	EUR/IBS	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	same as read-level	A1/O1	True	agree	53	26.31	0.459	A	A1	PASS	
-HG01669	EUR/IBS	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	same as read-level	A1/O1	True	agree	67	10.57	0.324	A	A1	PASS	
+HG01515	EUR/IBS	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	ABO*A1.01/ABO*O.01	A1/O1	True	agree	53	26.31	0.459	A	A1	PASS	
+HG01669	EUR/IBS	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	ABO*A1.01/ABO*O.01.01	A1/O1	True	agree	67	10.57	0.324	A	A1	PASS	
 HG01682	EUR/IBS	O1/O1	OO	ABO*O.01.02/ABO*O.01.12-like	O1/O1	True	same as read-level	O1/O1	True	agree	37	44.24	0.448	O		PASS	
-HG01686	EUR/IBS	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	same as read-level	A1/O1	True	agree	36	5.47	0.316	A	A1	REVIEW	margin 5.5 < 10
-HG01771	EUR/IBS	O1/O1	OO	ABO*O.01.01/ABO*O.01.01	O1/O1	True	ABO*A1.01/ABO*O.01.01	A1/O1	False	disagree	58	13.74	0.0	O		REVIEW	methods disagree: read-level OO ABO*O.01.01/ABO*O.01.01, position AO ABO*A1.01/ABO*O.01.01
+HG01686	EUR/IBS	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	ABO*A1.01/ABO*O.01	A1/O1	True	agree	36	5.47	0.316	A	A1	REVIEW	margin 5.5 < 10
+HG01771	EUR/IBS	O1/O1	OO	ABO*O.01.01/ABO*O.01.01	O1/O1	True	same as read-level	O1/O1	True	agree	58	13.74	0.0	O		PASS	
 HG02220	EUR/IBS	O1/O1	OO	ABO*O.01.01/ABO*O.01.83[+c.189C>T;+c.220C>T]	O1/O1	True	same as read-level	O1/O1	True	agree	60	54.74	0.5	O		PASS	
 HG02230	EUR/IBS	B/O1	BO	ABO*B.01/ABO*O.01.01	B/O1	True	same as read-level	B/O1	True	agree	61	50.02	0.438	B		PASS	
 HG02232	EUR/IBS	O1/O1	OO	ABO*O.01.01/ABO*O.01.01	O1/O1	True	same as read-level	O1/O1	True	agree	71	24.66	0.0	O		PASS	
-HG02236	EUR/IBS	A2/O1	AO	ABO*A2.01/ABO*O.01.01	A2/O1	True	same as read-level	A2/O1	True	agree	43	28.06	0.421	A	A2	PASS	
+HG02236	EUR/IBS	A2/O1	AO	ABO*A2.01/ABO*O.01.01	A2/O1	True	ABO*A2.01/ABO*O.01.01	A2/O1	True	agree	43	28.06	0.421	A	A2	PASS	
 HG03009	SAS/BEB	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	same as read-level	B/O1	True	agree	56	50.11	0.481	B		PASS	
-HG03603	SAS/BEB	A1/O1	AO	ABO*A1.01/ABO*O.01.02	A1/O1	True	same as read-level	A1/O1	True	agree	33	20.92	0.4	A	A1	PASS	
+HG03603	SAS/BEB	A1/O1	AO	ABO*A1.01/ABO*O.01.02	A1/O1	True	ABO*A1.01/ABO*O.01	A1/O1	True	agree	33	20.92	0.4	A	A1	PASS	
 HG03808	SAS/BEB	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	same as read-level	B/O1	True	agree	90	61.19	0.487	B		PASS	
-HG03815	SAS/BEB	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	same as read-level	A1/O1	True	agree	99	35.17	0.453	A	A1	PASS	
+HG03815	SAS/BEB	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	ABO*A1.01/ABO*O.01.01	A1/O1	True	agree	99	35.17	0.453	A	A1	PASS	
 HG03902	SAS/BEB	O1/O1	OO	ABO*O.01.01/ABO*O.01.01	O1/O1	True	same as read-level	O1/O1	True	agree	34	6.57	0.0	O		REVIEW	margin 6.6 < 10
 HG03911	SAS/BEB	B/O1	BO	ABO*B.01/ABO*O.01.01	B/O1	True	same as read-level	B/O1	True	agree	59	41.49	0.489	B		PASS	
-HG03920	SAS/BEB	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	same as read-level	A1/O1	True	agree	75	31.4	0.423	A	A1	PASS	
-HG04161	SAS/BEB	A1/O1	AO	ABO*A1.01/ABO*O.01.02	A1/O1	True	same as read-level	A1/O1	True	agree	30	15.52	0.414	A	A1	PASS	
+HG03920	SAS/BEB	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	ABO*A1.01/ABO*O.01.01	A1/O1	True	agree	75	31.4	0.423	A	A1	PASS	
+HG04161	SAS/BEB	A1/O1	AO	ABO*A1.01/ABO*O.01.02	A1/O1	True	ABO*A1.01/ABO*O.01	A1/O1	True	agree	30	15.52	0.414	A	A1	PASS	
 HG04164	SAS/BEB	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	same as read-level	B/O1	True	agree	67	52.39	0.397	B		PASS	
-HG04176	SAS/BEB	A1/B	AB	ABO*A1.01/ABO*B.01	A1/B	True	same as read-level	A1/B	True	agree	121	82.4	0.418	AB	A1B	PASS	
-NA20847	SAS/GIH	A1/B	AB	ABO*A1.01/ABO*B.01	A1/B	True	same as read-level	A1/B	True	agree	62	23.98	0.472	AB	A1B	PASS	
+HG04176	SAS/BEB	A1/B	AB	ABO*A1.01/ABO*B.01	A1/B	True	ABO*A1.01/ABO*B.01	A1/B	True	agree	121	82.4	0.418	AB	A1B	PASS	
+NA20847	SAS/GIH	A1/B	AB	ABO*A1.01/ABO*B.01	A1/B	True	ABO*A1.01/ABO*B.01	A1/B	True	agree	62	23.98	0.472	AB	A1B	PASS	
 HG03720	SAS/ITU	B/O1	BO	ABO*B.01/ABO*O.01.01	B/O1	True	same as read-level	B/O1	True	agree	49	49.7	0.405	B		PASS	
 HG03772	SAS/ITU	O1/O1	OO	ABO*O.01.01/ABO*O.01.75	O1/O1	True	same as read-level	O1/O1	True	agree	71	70.67	0.406	O		PASS	
 HG03779	SAS/ITU	O1/O1	OO	ABO*O.01.01/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	54	53.0	0.426	O		PASS	
 HG03787	SAS/ITU	O1/O2	OO	ABO*O.01.02/ABO*O.02.01	O1/O2	True	same as read-level	O1/O2	True	agree	49	145.57	0.469	O		PASS	
 HG03788	SAS/ITU	O1/O1	OO	ABO*O.01.01/ABO*O.01.01	O1/O1	True	same as read-level	O1/O1	True	agree	160	44.55	0.0	O		PASS	
-HG03866	SAS/ITU	O1/O1	OO	ABO*O.01.02/ABO*O.01.46	O1/O1	True	ABO*O.01.01/ABO*O.01.01	O1/O1	True	disagree	40	108.05	0.424	O		REVIEW	methods disagree: read-level OO ABO*O.01.02/ABO*O.01.46, position OO ABO*O.01.01/ABO*O.01.01
-HG03875	SAS/ITU	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	same as read-level	A1/O1	True	agree	81	33.44	0.414	A	A1	PASS	
+HG03866	SAS/ITU	O1/O1	OO	ABO*O.01.02/ABO*O.01.46	O1/O1	True	same as read-level	O1/O1	True	agree	40	108.05	0.424	O		PASS	
+HG03875	SAS/ITU	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	ABO*A1.01/ABO*O.01.01	A1/O1	True	agree	81	33.44	0.414	A	A1	PASS	
 HG03960	SAS/ITU	O1/O1	OO	ABO*O.01.01/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	69	61.51	0.484	O		PASS	
-HG04001	SAS/ITU	A2/O1	AO	ABO*A2.01/ABO*O.01.01	A2/O1	True	same as read-level	A2/O1	True	agree	58	34.81	0.364	A	A2	PASS	
-HG04002	SAS/ITU	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	same as read-level	A1/O1	True	agree	48	22.17	0.447	A	A1	PASS	
-HG04019	SAS/ITU	A1/B	AB	ABO*A1.01/ABO*B.01	A1/B	True	same as read-level	A1/B	True	agree	64	52.74	0.476	AB	A1B	PASS	
+HG04001	SAS/ITU	A2/O1	AO	ABO*A2.01/ABO*O.01.01	A2/O1	True	ABO*A2.01/ABO*O.01	A2/O1	True	agree	58	34.81	0.364	A	A2	PASS	
+HG04002	SAS/ITU	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	ABO*A1.01/ABO*O.01.01	A1/O1	True	agree	48	22.17	0.447	A	A1	PASS	
+HG04019	SAS/ITU	A1/B	AB	ABO*A1.01/ABO*B.01	A1/B	True	ABO*A1.01/ABO*B.01	A1/B	True	agree	64	52.74	0.476	AB	A1B	PASS	
 HG04026	SAS/ITU	B/O1	BO	ABO*B.01/ABO*O.01.01	B/O1	True	same as read-level	B/O1	True	agree	61	38.2	0.457	B		PASS	
 HG04056	SAS/ITU	O1/O1	OO	ABO*O.01.01/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	59	64.8	0.481	O		PASS	
 HG04061	SAS/ITU	O1/O1	OO	ABO*O.01.02/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	80	29.05	0.0	O		PASS	
-HG04076	SAS/ITU	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	same as read-level	A1/O1	True	agree	58	16.45	0.382	A	A1	PASS	
+HG04076	SAS/ITU	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	ABO*A1.01/ABO*O.01.01	A1/O1	True	agree	58	16.45	0.382	A	A1	PASS	
 HG04094	SAS/ITU	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	same as read-level	B/O1	True	agree	62	58.96	0.414	B		PASS	
 HG04202	SAS/ITU	O1/O1	OO	ABO*O.01.01/ABO*O.01.56	O1/O1	True	same as read-level	O1/O1	True	agree	55	24.16	0.4	O		PASS	
 HG04209	SAS/ITU	B/O1	BO	ABO*B.01/ABO*O.01.01	B/O1	True	same as read-level	B/O1	True	agree	71	38.43	0.396	B		PASS	
 HG04211	SAS/ITU	O1/O1	OO	ABO*O.01.01/ABO*O.01.01	O1/O1	True	same as read-level	O1/O1	True	agree	64	18.39	0.0	O		PASS	
 HG04212	SAS/ITU	O1/O1	OO	ABO*O.01.01/ABO*O.01.01	O1/O1	True	same as read-level	O1/O1	True	agree	59	25.03	0.0	O		PASS	
-HG04214	SAS/ITU	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	same as read-level	A1/O1	True	agree	49	2.37	0.242	A	A1	REVIEW	margin 2.4 < 10
-HG04235	SAS/ITU	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	same as read-level	A1/O1	True	agree	93	17.21	0.357	A	A1	PASS	
+HG04214	SAS/ITU	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	ABO*A1.01/ABO*O.01	A1/O1	True	agree	49	2.37	0.242	A	A1	REVIEW	margin 2.4 < 10
+HG04235	SAS/ITU	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	ABO*A1.01/ABO*O.01.01	A1/O1	True	agree	93	17.21	0.357	A	A1	PASS	
 HG04239	SAS/ITU	O1/O1	OO	ABO*O.01.01/ABO*O.01.01	O1/O1	True	same as read-level	O1/O1	True	agree	59	19.26	0.0	O		PASS	
 HG02601	SAS/PJL	B/O1	BO	ABO*B.01/ABO*O.01.01	B/O1	True	same as read-level	B/O1	True	agree	74	55.98	0.433	B		PASS	
 HG02780	SAS/PJL	O1/O1	OO	ABO*O.01.01/ABO*O.01.01	O1/O1	True	same as read-level	O1/O1	True	agree	52	22.73	0.0	O		PASS	
@@ -225,24 +225,24 @@ HG03663	SAS/PJL	O1/O1	OO	ABO*O.01.01/ABO*O.01.56	O1/O1	True	same as read-level	O
 HG03667	SAS/PJL	O1/O1	OO	ABO*O.01.01/ABO*O.01.68	O1/O1	True	same as read-level	O1/O1	True	agree	63	52.69	0.426	O		PASS	
 HG03680	SAS/STU	B/O1	BO	ABO*B.01/ABO*O.01.01	B/O1	True	same as read-level	B/O1	True	agree	179	100.09	0.491	B		PASS	
 HG03685	SAS/STU	O1/O1	OO	ABO*O.01.01/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	114	82.43	0.394	O		PASS	
-HG03693	SAS/STU	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	ABO*B.01/ABO*O.01.01	B/O1	True	disagree	36	41.28	0.457	B		REVIEW	methods disagree: read-level BO ABO*B.01/ABO*O.01.02, position BO ABO*B.01/ABO*O.01.01
-HG03694	SAS/STU	O1/O1	OO	ABO*O.01.01/ABO*O.01.83[+c.189C>T;+c.220C>T]	O1/O1	True	ABO*A1.01/ABO*O.01	A1/O1	False	disagree	80	45.91	0.456	O		REVIEW	methods disagree: read-level OO ABO*O.01.01/ABO*O.01.83[+c.189C>T;+c.220C>T], position AO ABO*A1.01/ABO*O.01
+HG03693	SAS/STU	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	same as read-level	B/O1	True	agree	36	41.28	0.457	B		PASS	
+HG03694	SAS/STU	O1/O1	OO	ABO*O.01.01/ABO*O.01.83[+c.189C>T;+c.220C>T]	O1/O1	True	same as read-level	O1/O1	True	agree	80	45.91	0.456	O		PASS	
 HG03698	SAS/STU	O1/O1	OO	ABO*O.01.01/ABO*O.01.75	O1/O1	True	same as read-level	O1/O1	True	agree	137	84.79	0.5	O		PASS	
-HG03733	SAS/STU	A2/O1	AO	ABO*A2.06/ABO*O.01.01	A2/O1	True	same as read-level	A2/O1	True	agree	107	39.65	0.403	A	A2	PASS	
-HG03743	SAS/STU	O1/O1	OO	ABO*O.01.01/ABO*O.01.24[+c.220C>T]	O1/O1	True	no call		False	no position call	60	59.24	0.5	O		REVIEW	position caller made no call
-HG03745	SAS/STU	A1/O1	AO	ABO*A1.01/ABO*O.01.02	A1/O1	True	same as read-level	A1/O1	True	agree	96	50.66	0.494	A	A1	PASS	
+HG03733	SAS/STU	A2/O1	AO	ABO*A2.06/ABO*O.01.01	A2/O1	True	ABO*A2.06/ABO*O.01.01	A2/O1	True	agree	107	39.65	0.403	A	A2	PASS	
+HG03743	SAS/STU	O1/O1	OO	ABO*O.01.01/ABO*O.01.24	O1/O1	True	same as read-level	O1/O1	True	agree	60	61.52	0.491	O		PASS	
+HG03745	SAS/STU	A1/O1	AO	ABO*A1.01/ABO*O.01.02	A1/O1	True	ABO*A1.01/ABO*O.01.02	A1/O1	True	agree	96	50.66	0.494	A	A1	PASS	
 HG03752	SAS/STU	O1/O1	OO	ABO*O.01.02/ABO*O.01.75	O1/O1	True	same as read-level	O1/O1	True	agree	53	10.13	0.359	O		PASS	
 HG03755	SAS/STU	O1/O1	OO	ABO*O.01.01/ABO*O.01.01	O1/O1	True	same as read-level	O1/O1	True	agree	69	25.56	0.0	O		PASS	
 HG03757	SAS/STU	O1/O1	OO	ABO*O.01.01/ABO*O.01.56	O1/O1	True	same as read-level	O1/O1	True	agree	78	8.99	0.308	O		REVIEW	margin 9.0 < 10
 HG03849	SAS/STU	O1/O1	OO	ABO*O.01.02/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	98	44.96	0.0	O		PASS	
-HG03851	SAS/STU	O1/O1	OO	ABO*O.01.01/ABO*O.01.56	O1/O1	True	ABO*A1.01/ABO*O.01.56	A1/O1	False	disagree	59	28.08	0.485	O		REVIEW	methods disagree: read-level OO ABO*O.01.01/ABO*O.01.56, position AO ABO*A1.01/ABO*O.01.56
-HG03884	SAS/STU	A2/O1	AO	ABO*A2.01/ABO*O.01.56	A2/O1	True	same as read-level	A2/O1	True	agree	81	15.29	0.346	A	A2	PASS	
+HG03851	SAS/STU	O1/O1	OO	ABO*O.01.01/ABO*O.01.56	O1/O1	True	same as read-level	O1/O1	True	agree	59	28.08	0.485	O		PASS	
+HG03884	SAS/STU	A2/O1	AO	ABO*A2.01/ABO*O.01.56	A2/O1	True	ABO*A2.01/ABO*O.01.56	A2/O1	True	agree	81	15.29	0.346	A	A2	PASS	
 HG03887	SAS/STU	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	same as read-level	B/O1	True	agree	62	70.72	0.414	B		PASS	
-HG03945	SAS/STU	A1/A1	AA	ABO*A1.01/ABO*A1.01	A1/A1	True	same as read-level	A1/A1	True	agree	76	30.17	0.0	A1	A1	PASS	
+HG03945	SAS/STU	A1/A1	AA	ABO*A1.01/ABO*A1.01	A1/A1	True	ABO*A1.01/ABO*A1.01	A1/A1	True	agree	76	30.17	0.0	A1	A1	PASS	
 HG03953	SAS/STU	O1/O1	OO	ABO*O.01.01/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	83	46.82	0.453	O		PASS	
-HG03991	SAS/STU	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	same as read-level	A1/O1	True	agree	50	19.02	0.433	A	A1	PASS	
-HG03998	SAS/STU	A1.02/O1	AO	ABO*A1.02/ABO*O.01.02	A1.02/O1	True	same as read-level	A1.02/O1	True	agree	111	115.84	0.481	A	A1	PASS	
+HG03991	SAS/STU	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	ABO*A1.01/ABO*O.01.01	A1/O1	True	agree	50	19.02	0.433	A	A1	PASS	
+HG03998	SAS/STU	A1.02/O1	AO	ABO*A1.02/ABO*O.01.02	A1.02/O1	True	ABO*A1.02/ABO*O.01.02	A1.02/O1	True	agree	111	115.84	0.481	A	A1	PASS	
 HG04033	SAS/STU	O1/O1	OO	ABO*O.01.02/ABO*O.01.02	O1/O1	True	same as read-level	O1/O1	True	agree	51	21.25	0.0	O		PASS	
-HG04038	SAS/STU	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	same as read-level	A1/O1	True	agree	100	25.02	0.436	A	A1	PASS	
+HG04038	SAS/STU	A1/O1	AO	ABO*A1.01/ABO*O.01.01	A1/O1	True	ABO*A1.01/ABO*O.01.01	A1/O1	True	agree	100	25.02	0.436	A	A1	PASS	
 HG04047	SAS/STU	O1/O1	OO	ABO*O.01.01/ABO*O.01.01	O1/O1	True	same as read-level	O1/O1	True	agree	43	17.33	0.0	O		PASS	
 HG04107	SAS/STU	B/O1	BO	ABO*B.01/ABO*O.01.02	B/O1	True	same as read-level	B/O1	True	agree	138	97.63	0.435	B		PASS	

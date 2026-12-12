@@ -11,7 +11,7 @@ O1, O2) and compared with the Illumina classes:
   per-position call - the Clair3 + BAM pileup call. The pipeline reports it in the QC flags when it differs from
                       the read-level call. When the methods agree it may be less specific (a bare ABO*A agrees
                       with A1, A1.02 and A2), so for agreeing samples with an A allele it is taken from
-                      position_calls.tsv (position_calls.py); O and B names cannot be broader than their class,
+                      position_calls.tsv (retype/harness.py); O and B names cannot be broader than their class,
                       so for the other agreeing samples it equals the read-level class.
 """
 import argparse

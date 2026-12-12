@@ -6,8 +6,12 @@ the ABO alleles of the same samples in the NYGC 30x Illumina phased panel.
 
 **Result:**
 - The read-level call matched the Illumina allele classes in **247 of 247 samples** (95% CI 98.5–100), including **all 26 A2 carriers**.
-- The per-position call (Clair3 plus BAM pileup) matched in 231. It was wrong in 6, named no A subtype in 5 (a bare ABO\*A where Illumina has A1.02 or A2), and made no call in 5.
-- The pipeline sent all 30 samples where the two calls differed, or where the per-position call was missing, to review.
+- The per-position call (Clair3 plus BAM pileup) matched in 246. It agreed with the read-level call in 242 samples and
+  differed in 5, and the pipeline sent all 5 to review; in 4 of them the two calls gave the same allele classes.
+- The pipeline passed 222 samples and sent 25 to review.
+- These calls are from abotyper-core 0.5.1: the run (abotyper-core 0.4.1) was re-typed from its alignments, pileups and
+  Clair3 calls (`retype/`). The read-level calls are the same as with 0.4.1 apart from the name of ABO\*O.01.24 in six
+  samples; with 0.4.1 the per-position call was wrong in 6 samples, named no A subtype in 5 and made no call in 5.
 - On AWS Batch, the per-sample steps took **3.75 task-minutes per sample**.
 
 Everything below can be reproduced from the files in `data/` with
@@ -31,20 +35,21 @@ Sample identifiers are public Coriell identifiers. The ONT data use GM, the Illu
 | 1. Extract reads over ABO exons 2–7 (chr9:133,250,000–133,276,000) from each BAM and convert them to FASTQ | `./01_fetch_reads.sh fastq 8` | `fastq/*.fastq.gz` (about 1 GB, not stored) |
 | 2. Expected allele classes from the Illumina panel | `./02_illumina_truth.sh` | `data/illumina_truth.tsv` |
 | 3. Type the FASTQs with the pipeline | `./03_run_pipeline.sh fastq results -profile docker` | `results/` |
-| 4. Per-position calls where the two methods agree on an A allele | `python position_calls.py results <samples.txt>` | `data/position_calls.tsv` |
+| 4. Re-type the run with the installed abotyper-core (per-position and read-level, then the aggregation step) | `retype/run_retype.sh results <NG_006669.2.fasta> <work_dir>` | `data/ABO_readtyping.tsv`, `data/final_export.csv`, `data/position_calls.tsv` |
 | 5. Compare the calls with the Illumina classes | `python 04_compare.py` | `data/comparison.tsv` |
 | 6. Run time per task (AWS Batch runs) | `python batch_runtimes.py --queue <queue> --exclude-prefix ABO_` | `data/batch_tasks.tsv` |
 | 7. Tables and figure | run `1kg_ont_concordance.ipynb` | `1kg_ont_concordance.png` |
 
-After step 3, copy the pipeline outputs into `data/`:
-- `results/ABO_readtyping_mqc.tsv` becomes `data/ABO_readtyping.tsv`, without its `#` comment lines;
-- `results/final_export.csv` becomes `data/final_export.csv`;
-- `results/pipeline_info/abotyper_software_mqc_versions.yml` becomes `data/software_versions.yml`.
+After step 3, copy `results/pipeline_info/abotyper_software_mqc_versions.yml` to `data/software_versions.yml`. Step 4
+writes the other typing files; to use the pipeline's own calls instead, copy `results/ABO_readtyping_mqc.tsv` (without
+its `#` comment lines) and `results/final_export.csv` into `data/`, and list each sample's per-position call in
+`data/position_calls.tsv`.
 
 **Requirements:**
 - samtools and bcftools 1.17 or later, built with libcurl;
 - Nextflow and Docker, or AWS Batch (`awsbatch.config.example`);
-- Python 3.11 or later with pandas and matplotlib, plus Jupyter for the notebook.
+- Python 3.11 or later with pandas and matplotlib, plus Jupyter for the notebook;
+- for step 4, abotyper-core (`pip install abotyper-core==0.5.1`) and samtools.
 
 **Expected alleles:** `illumina_truth.py` classes each phased Illumina haplotype from eight positions:
 - c.261delG: GRCh38 carries the O1 deletion, so a haplotype without the restoring insertion is O1;
@@ -59,7 +64,12 @@ The GRCh38 coordinates in `data/hg38_sites.tsv` were mapped from NG_006669.2 wit
 **Comparison:** both calls are reduced to unordered pairs of allele classes (A1, A1.02, A2, B, O1, O2).
 - The read-level call is the reported call.
 - The per-position call is the one the pipeline reports in its QC flags when it differs from the read-level call.
-- When the two calls agree, the pipeline reports only the read-level allele pair, and "agree" lets the per-position call be less specific: a bare ABO\*A agrees with A1, A1.02 and A2. O and B names cannot be broader than their class, so for agreeing samples without an A allele the per-position class is the read-level class. For the 75 agreeing samples with an A allele, `position_calls.py` re-runs the aggregation step on their per-position outputs alone (no read-level typing files) to get the per-position call itself.
+  `data/position_calls.tsv` has the call of the per-position chain alone (pileup metrics, phenotype prediction and
+  aggregation without the read-level files) for every sample. The final export reports only the
+  read-level allele pair when the two calls agree, and "agree" lets the per-position call be less specific (a bare
+  ABO\*A agrees with A1, A1.02 and A2). For agreeing samples with an A allele the comparison therefore takes the
+  per-position call from `data/position_calls.tsv`; O and B names cannot be broader than their class, so for the other
+  agreeing samples it is the read-level class.
 
 ## The run in `data/`
 
@@ -69,7 +79,10 @@ The GRCh38 coordinates in `data/hg38_sites.tsv` were mapped from NG_006669.2 wit
 - Clair3 2.0.5 with model `r1041_e82_400bps_sup_v500`, run on every sample (`--clair3_mode always`);
 - `data/software_versions.yml` has every tool version.
 
-**Per-position calls (`data/position_calls.tsv`):** the 75 agreeing samples with an A allele were run again with the same pipeline commit and settings (AWS Batch, 4 vCPU / 15 GB per task). Their read-level calls and method agreement were identical to the first run.
+**Re-typing:** the typing files in `data/` (`ABO_readtyping.tsv`, `final_export.csv`, `position_calls.tsv`) come from
+re-typing this run with abotyper-core 0.5.1 (variant panel 2.3.0, ISBT allele table release 22) with `retype/`. The
+pileups were rebuilt from the run's BAMs with the pipeline's `samtools mpileup` arguments; the Clair3 calls, coverage
+and alignment statistics are the run's own.
 
 **AWS Batch setup:**
 - region ap-southeast-2;
@@ -90,8 +103,8 @@ The GRCh38 coordinates in `data/hg38_sites.tsv` were mapped from NG_006669.2 wit
 | `data/r10_samples.tsv` | Sample, Illumina identifier, population, superpopulation, ONT library |
 | `data/hg38_sites.tsv` | NG_006669.2 → GRCh38 positions of the primary diagnostic sites |
 | `data/illumina_truth.tsv` | Expected allele class per haplotype, genotype family and population |
-| `data/ABO_readtyping.tsv`, `data/final_export.csv` | Pipeline outputs of the run (read-level typing table; final export with QC status and flags) |
-| `data/position_calls.tsv` | Per-position call of the 75 samples where the two methods agree on an A allele |
+| `data/ABO_readtyping.tsv`, `data/final_export.csv` | Re-typed outputs (read-level typing table; final export with QC status and flags) |
+| `data/position_calls.tsv` | Per-position call of every sample |
 | `data/comparison.tsv` | One row per sample: expected classes, read-level and per-position calls, match flags, reads, QC |
 | `data/batch_tasks.tsv` | One row per AWS Batch task: step, sample, queue wait, run time, vCPUs, memory |
 | `data/software_versions.yml` | Tool versions reported by the run |

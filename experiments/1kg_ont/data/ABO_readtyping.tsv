@@ -1,7 +1,7 @@
 Sample	Barcode	Read-level call	Read-level status	Informative reads	Margin	Minor allele share	Foreign-read share	Chimera share	Primary method	Method agreement	Final QC
 GM19038	barcode00	ABO*B.01/ABO*O.01.02	REVIEW	55	59.96	0.481	0.0	0.0	read-level	agree	REVIEW
-GM19238	barcode00	ABO*O.01.02/ABO*O.01.24[+c.220C>T]	REVIEW	50	128.33	0.243	0.02	0.0	read-level	position caller no call	REVIEW
-GM19404	barcode00	ABO*O.01.02/ABO*O.01.24[+c.220C>T]	REVIEW	52	182.07	0.304	0.019	0.0	read-level	position caller no call	REVIEW
+GM19238	barcode00	ABO*O.01.02/ABO*O.01.24	REVIEW	50	168.74	0.31	0.02	0.0	read-level	agree	REVIEW
+GM19404	barcode00	ABO*O.01.02/ABO*O.01.24	REVIEW	52	239.24	0.333	0.019	0.0	read-level	agree	REVIEW
 GM19429	barcode00	ABO*A1.01/ABO*O.01.05	PASS	52	35.05	0.375	0.0	0.0	read-level	agree	PASS
 GM20847	barcode00	ABO*A1.01/ABO*B.01	PASS	62	23.98	0.472	0.0	0.0	read-level	agree	PASS
 HG00097	barcode00	ABO*A1.01/ABO*A1.01	PASS	70	20.39	0.0	0.0	0.0	read-level	agree	PASS
@@ -23,7 +23,7 @@ HG00231	barcode00	ABO*O.01.01/ABO*O.01.02	PASS	80	75.63	0.494	0.013	0.0	read-lev
 HG00234	barcode00	ABO*A2.01/ABO*O.01.01	PASS	53	14.08	0.5	0.0	0.0	read-level	agree	PASS
 HG00236	barcode00	ABO*O.01.02/ABO*O.02.01	PASS	50	84.67	0.468	0.0	0.0	read-level	agree	PASS
 HG00237	barcode00	ABO*O.01.02/ABO*O.01.02	PASS	60	25.47	0.0	0.033	0.0	read-level	agree	PASS
-HG00246	barcode00	ABO*O.01.02/ABO*O.01.02	PASS	41	24.02	0.0	0.0	0.0	read-level	disagree: position OO ABO*O.01.01/ABO*O.01.01	REVIEW
+HG00246	barcode00	ABO*O.01.02/ABO*O.01.02	PASS	41	24.02	0.0	0.0	0.0	read-level	agree	PASS
 HG00250	barcode00	ABO*O.01.02/ABO*O.01.26	PASS	58	108.07	0.482	0.0	0.0	read-level	agree	PASS
 HG00253	barcode00	ABO*A1.01/ABO*O.01.01	PASS	60	21.7	0.429	0.0	0.0	read-level	agree	PASS
 HG00256	barcode00	ABO*O.01.01/ABO*O.01.26	PASS	83	69.4	0.468	0.0	0.0	read-level	agree	PASS
@@ -61,7 +61,7 @@ HG01063	barcode00	ABO*O.01.01/ABO*O.01.67	PASS	51	32.38	0.5	0.0	0.0	read-level	a
 HG01088	barcode00	ABO*O.01.01/ABO*O.01.02	PASS	71	64.76	0.354	0.0	0.0	read-level	agree	PASS
 HG01113	barcode00	ABO*A1.01/ABO*O.01.68	PASS	62	52.9	0.466	0.0	0.0	read-level	agree	PASS
 HG01125	barcode00	ABO*O.01.01/ABO*O.01.09	PASS	62	44.1	0.415	0.0	0.0	read-level	agree	PASS
-HG01170	barcode00	ABO*O.01.26/ABO*O.01.67	PASS	46	65.36	0.349	0.0	0.0	read-level	disagree: position OO ABO*O.01.01/ABO*O.01.67	REVIEW
+HG01170	barcode00	ABO*O.01.26/ABO*O.01.67	PASS	46	65.36	0.349	0.0	0.0	read-level	agree	PASS
 HG01173	barcode00	ABO*A2.01/ABO*O.01.67	PASS	70	34.88	0.429	0.0	0.0	read-level	agree	PASS
 HG01190	barcode00	ABO*O.01.01/ABO*O.01.02	PASS	52	26.5	0.438	0.0	0.0	read-level	agree	PASS
 HG01200	barcode00	ABO*A1.01/ABO*A2.01	PASS	49	17.65	0.5	0.02	0.0	read-level	agree	PASS
@@ -82,13 +82,13 @@ HG01402	barcode00	ABO*O.01.02/ABO*O.01.12-like	PASS	59	46.25	0.435	0.017	0.0	rea
 HG01405	barcode00	ABO*A2.01/ABO*O.01.68	PASS	77	33.5	0.426	0.013	0.0	read-level	agree	PASS
 HG01413	barcode00	ABO*O.01.01/ABO*O.01.75	PASS	90	65.41	0.488	0.011	0.0	read-level	agree	PASS
 HG01435	barcode00	ABO*O.01.01/ABO*O.01.02	PASS	46	32.39	0.465	0.0	0.0	read-level	agree	PASS
-HG01461	barcode00	ABO*O.01.02/ABO*O.01.09	PASS	51	86.82	0.489	0.0	0.0	read-level	disagree: position OO ABO*O.01/ABO*O.01.01	REVIEW
+HG01461	barcode00	ABO*O.01.02/ABO*O.01.09	PASS	51	86.82	0.489	0.0	0.0	read-level	agree	PASS
 HG01485	barcode00	ABO*O.01.02/ABO*O.01.67	REVIEW	60	42.31	0.273	0.0	0.0	read-level	agree	REVIEW
 HG01515	barcode00	ABO*A1.01/ABO*O.01.01	PASS	53	26.31	0.459	0.0	0.0	read-level	agree	PASS
 HG01669	barcode00	ABO*A1.01/ABO*O.01.01	PASS	67	10.57	0.324	0.0	0.0	read-level	agree	PASS
 HG01682	barcode00	ABO*O.01.02/ABO*O.01.12-like	PASS	37	44.24	0.448	0.027	0.0	read-level	agree	PASS
 HG01686	barcode00	ABO*A1.01/ABO*O.01.01	REVIEW	36	5.47	0.316	0.0	0.0	read-level	agree	REVIEW
-HG01771	barcode00	ABO*O.01.01/ABO*O.01.01	PASS	58	13.74	0.0	0.0	0.0	read-level	disagree: position AO ABO*A1.01/ABO*O.01.01	REVIEW
+HG01771	barcode00	ABO*O.01.01/ABO*O.01.01	PASS	58	13.74	0.0	0.0	0.0	read-level	agree	PASS
 HG01795	barcode00	ABO*O.01.01/ABO*O.01.02	PASS	66	37.66	0.466	0.0	0.0	read-level	agree	PASS
 HG01802	barcode00	ABO*O.01.01/ABO*O.01.02	PASS	56	44.2	0.472	0.0	0.0	read-level	agree	PASS
 HG01804	barcode00	ABO*O.01.01/ABO*O.01.01	PASS	58	25.03	0.0	0.0	0.0	read-level	agree	PASS
@@ -111,24 +111,24 @@ HG01920	barcode00	ABO*O.01.02/ABO*O.01.75	PASS	63	68.28	0.444	0.0	0.0	read-level
 HG01970	barcode00	ABO*O.01.02/ABO*O.01.02	PASS	69	38.63	0.0	0.0	0.0	read-level	agree	PASS
 HG01973	barcode00	ABO*A1.01/ABO*O.01.02	PASS	78	56.19	0.453	0.0	0.0	read-level	agree	PASS
 HG02024	barcode00	ABO*O.01.02/ABO*O.01.02	PASS	71	17.2	0.0	0.042	0.0	read-level	disagree: position OO ABO*O.01.02/ABO*O.01.36	REVIEW
-HG02025	barcode00	ABO*B.01/ABO*O.01.02	PASS	33	44.22	0.406	0.0	0.0	read-level	disagree: position BO ABO*B.01/ABO*O.01.01	REVIEW
+HG02025	barcode00	ABO*B.01/ABO*O.01.02	PASS	33	44.22	0.406	0.0	0.0	read-level	agree	PASS
 HG02026	barcode00	ABO*O.01.02/ABO*O.01.02	PASS	50	26.93	0.0	0.02	0.0	read-level	agree	PASS
 HG02035	barcode00	ABO*B.01/ABO*O.01.02	PASS	56	32.44	0.472	0.018	0.0	read-level	agree	PASS
 HG02086	barcode00	ABO*O.01.01/ABO*O.01.02	PASS	61	33.07	0.426	0.0	0.0	read-level	agree	PASS
 HG02088	barcode00	ABO*A1.02/ABO*O.01.02	PASS	105	97.26	0.46	0.0	0.0	read-level	agree	PASS
-HG02134	barcode00	ABO*B.01/ABO*O.01.02	PASS	37	17.74	0.353	0.0	0.0	read-level	disagree: position BO ABO*B.01/ABO*O.01.01	REVIEW
+HG02134	barcode00	ABO*B.01/ABO*O.01.02	PASS	37	17.74	0.353	0.0	0.0	read-level	agree	PASS
 HG02140	barcode00	ABO*O.01.01/ABO*O.01.02	PASS	58	52.68	0.464	0.0	0.0	read-level	agree	PASS
 HG02141	barcode00	ABO*B.01/ABO*O.01.02	PASS	56	58.94	0.442	0.0	0.0	read-level	agree	PASS
 HG02179	barcode00	ABO*A1.02/ABO*O.01.01	PASS	55	51.12	0.432	0.0	0.0	read-level	agree	PASS
 HG02181	barcode00	ABO*B.01/ABO*O.01.02	REVIEW	41	38.33	0.475	0.0	0.0	read-level	agree	REVIEW
 HG02186	barcode00	ABO*O.01.01/ABO*O.01.01	PASS	39	10.8	0.0	0.0	0.0	read-level	agree	PASS
-HG02187	barcode00	ABO*B.01/ABO*O.01.02	PASS	37	29.5	0.382	0.0	0.0	read-level	disagree: position BO ABO*B.01/ABO*O.01.01	REVIEW
+HG02187	barcode00	ABO*B.01/ABO*O.01.02	PASS	37	29.5	0.382	0.0	0.0	read-level	agree	PASS
 HG02220	barcode00	ABO*O.01.01/ABO*O.01.83[+c.189C>T;+c.220C>T]	PASS	60	54.74	0.5	0.0	0.0	read-level	agree	PASS
 HG02230	barcode00	ABO*B.01/ABO*O.01.01	PASS	61	50.02	0.438	0.0	0.0	read-level	agree	PASS
 HG02232	barcode00	ABO*O.01.01/ABO*O.01.01	PASS	71	24.66	0.0	0.0	0.0	read-level	agree	PASS
 HG02236	barcode00	ABO*A2.01/ABO*O.01.01	PASS	43	28.06	0.421	0.0	0.0	read-level	agree	PASS
 HG02301	barcode00	ABO*O.01.01/ABO*O.01.02	PASS	78	43.86	0.5	0.0	0.0	read-level	agree	PASS
-HG02321	barcode00	ABO*A2.01/ABO*A2.01	PASS	68	14.75	0.0	0.0	0.0	read-level	disagree: position AA ABO*A1.01/ABO*A1.01	REVIEW
+HG02321	barcode00	ABO*A2.01/ABO*A2.01	PASS	68	14.75	0.0	0.0	0.0	read-level	agree	PASS
 HG02334	barcode00	ABO*O.01.01/ABO*O.01.02	PASS	51	32.48	0.458	0.0	0.0	read-level	agree	PASS
 HG02351	barcode00	ABO*B.01/ABO*O.01.01	PASS	48	38.16	0.424	0.0	0.0	read-level	agree	PASS
 HG02353	barcode00	ABO*A1.01/ABO*O.01.01	PASS	69	20.99	0.452	0.0	0.0	read-level	agree	PASS
@@ -136,7 +136,7 @@ HG02356	barcode00	ABO*O.01.01/ABO*O.01.02	PASS	51	47.11	0.447	0.0	0.0	read-level
 HG02374	barcode00	ABO*O.01.01/ABO*O.01.02	PASS	72	41.56	0.485	0.0	0.0	read-level	agree	PASS
 HG02380	barcode00	ABO*A1.02/ABO*A1.02	PASS	97	38.67	0.0	0.0	0.0	read-level	agree	PASS
 HG02394	barcode00	ABO*O.01.02/ABO*O.01.02	PASS	104	55.12	0.0	0.01	0.0	read-level	agree	PASS
-HG02470	barcode00	ABO*B.01/ABO*O.01.02	REVIEW	33	26.56	0.406	0.0	0.0	read-level	disagree: position BO ABO*B.01/ABO*O.01.01	REVIEW
+HG02470	barcode00	ABO*B.01/ABO*O.01.02	REVIEW	33	26.56	0.406	0.0	0.0	read-level	agree	REVIEW
 HG02484	barcode00	ABO*A2.01/ABO*O.01.27	PASS	51	19.35	0.415	0.0	0.0	read-level	agree	PASS
 HG02549	barcode00	ABO*O.01.05/ABO*O.01.83	PASS	93	134.06	0.444	0.0	0.0	read-level	agree	PASS
 HG02555	barcode00	ABO*O.01.02/ABO*O.01.02	REVIEW	35	15.58	0.121	0.057	0.0	read-level	disagree: position OO ABO*O.01/ABO*O.01.31	REVIEW
@@ -146,7 +146,7 @@ HG02763	barcode00	ABO*A1.02/ABO*O.01.02	REVIEW	85	87.95	0.451	0.012	0.0	read-lev
 HG02772	barcode00	ABO*A1.02/ABO*O.01.01	PASS	92	64.62	0.5	0.0	0.0	read-level	agree	PASS
 HG02780	barcode00	ABO*O.01.01/ABO*O.01.01	PASS	52	22.73	0.0	0.0	0.0	read-level	agree	PASS
 HG02810	barcode00	ABO*B.01/ABO*O.01.02	REVIEW	67	58.94	0.492	0.0	0.0	read-level	agree	REVIEW
-HG02819	barcode00	ABO*O.01.02/ABO*O.01.09	PASS	41	92.68	0.474	0.0	0.0	read-level	disagree: position OO ABO*O.01/ABO*O.01.01	REVIEW
+HG02819	barcode00	ABO*O.01.02/ABO*O.01.09	PASS	41	92.68	0.474	0.0	0.0	read-level	agree	PASS
 HG02837	barcode00	ABO*O.01.02/ABO*O.01.02	REVIEW	51	10.42	0.0	0.059	0.0	read-level	disagree: position OO ABO*O.01.02/ABO*O.01.36	REVIEW
 HG02840	barcode00	ABO*O.01.01/ABO*O.01.01	PASS	68	26.2	0.0	0.029	0.0	read-level	agree	PASS
 HG02852	barcode00	ABO*B.01/ABO*O.01.01	PASS	55	35.39	0.417	0.0	0.0	read-level	agree	PASS
@@ -158,19 +158,19 @@ HG02885	barcode00	ABO*B.01/ABO*O.01.09	PASS	69	50.1	0.464	0.0	0.0	read-level	agr
 HG02887	barcode00	ABO*A2.01/ABO*O.01.01	PASS	82	34.95	0.476	0.0	0.0	read-level	agree	PASS
 HG02891	barcode00	ABO*B.01/ABO*O.01.83	PASS	59	46.52	0.39	0.034	0.0	read-level	agree	PASS
 HG02952	barcode00	ABO*O.01.02/ABO*O.01.09	PASS	94	218.6	0.435	0.032	0.0	read-level	agree	PASS
-HG02968	barcode00	ABO*A2.01/ABO*O.01.09	PASS	94	17.74	0.338	0.0	0.0	read-level	disagree: position AO ABO*A1.02/ABO*O.01	REVIEW
+HG02968	barcode00	ABO*A2.01/ABO*O.01.09	PASS	94	17.74	0.338	0.0	0.0	read-level	agree	PASS
 HG02977	barcode00	ABO*A2.01/ABO*O.01.01	PASS	51	24.66	0.385	0.02	0.0	read-level	agree	PASS
 HG03009	barcode00	ABO*B.01/ABO*O.01.02	PASS	56	50.11	0.481	0.0	0.0	read-level	agree	PASS
 HG03018	barcode00	ABO*B.01/ABO*B.01	PASS	50	16.22	0.0	0.04	0.0	read-level	agree	PASS
 HG03027	barcode00	ABO*A1.02/ABO*O.01.67	PASS	51	52.91	0.44	0.0	0.0	read-level	agree	PASS
-HG03045	barcode00	ABO*O.01.01/ABO*O.01.09	PASS	43	40.55	0.423	0.0	0.0	read-level	disagree: position OO ABO*O.01.01/ABO*O.01.01	REVIEW
+HG03045	barcode00	ABO*O.01.01/ABO*O.01.09	PASS	43	40.55	0.423	0.0	0.0	read-level	agree	PASS
 HG03055	barcode00	ABO*A1.02/ABO*O.01.09	PASS	40	50.88	0.387	0.0	0.0	read-level	agree	PASS
-HG03066	barcode00	ABO*O.01.02/ABO*O.01.09	REVIEW	38	72.2	0.486	0.0	0.0	read-level	disagree: position OO ABO*O.01.01/ABO*O.01.01	REVIEW
-HG03079	barcode00	ABO*O.01.09/ABO*O.01.82	PASS	30	60.03	0.481	0.0	0.0	read-level	disagree: position OO ABO*O.01.01/ABO*O.01.01	REVIEW
+HG03066	barcode00	ABO*O.01.02/ABO*O.01.09	REVIEW	38	72.2	0.486	0.0	0.0	read-level	agree	REVIEW
+HG03079	barcode00	ABO*O.01.09/ABO*O.01.82	PASS	30	60.03	0.481	0.0	0.0	read-level	agree	PASS
 HG03099	barcode00	ABO*A2.01/ABO*O.01.83	PASS	114	42.63	0.44	0.0	0.0	read-level	agree	PASS
 HG03118	barcode00	ABO*O.01.02/ABO*O.01.02	REVIEW	71	33.08	0.167	0.056	0.0	read-level	agree	REVIEW
-HG03123	barcode00	ABO*A1.02/ABO*O.01.24[+c.220C>T]	PASS	38	57.49	0.472	0.026	0.0	read-level	disagree: position BO ABO*B.01/ABO*O.01	REVIEW
-HG03129	barcode00	ABO*O.01.24[+c.220C>T]/ABO*O.01.28	PASS	105	232.01	0.455	0.0	0.0	read-level	position caller no call	REVIEW
+HG03123	barcode00	ABO*A1.02/ABO*O.01.24	PASS	38	44.59	0.472	0.0	0.0	read-level	disagree: position BO ABO*B.01/ABO*O.01.24	REVIEW
+HG03129	barcode00	ABO*O.01.24/ABO*O.01.28	PASS	105	231.97	0.455	0.0	0.0	read-level	agree	PASS
 HG03157	barcode00	ABO*O.01.02/ABO*O.01.09	REVIEW	55	71.62	0.377	0.036	0.0	read-level	agree	REVIEW
 HG03160	barcode00	ABO*A2.01/ABO*B.01	PASS	53	22.41	0.489	0.0	0.0	read-level	agree	PASS
 HG03166	barcode00	ABO*A1.01/ABO*O.01.01	PASS	71	30.38	0.429	0.014	0.0	read-level	agree	PASS
@@ -179,13 +179,13 @@ HG03352	barcode00	ABO*A2.01/ABO*O.01.01	PASS	55	23.95	0.426	0.0	0.0	read-level	a
 HG03367	barcode00	ABO*B.01/ABO*O.01.01	PASS	74	64.79	0.475	0.0	0.0	read-level	agree	PASS
 HG03382	barcode00	ABO*O.01.02/ABO*O.01.02	PASS	138	66.59	0.0	0.007	0.0	read-level	agree	PASS
 HG03385	barcode00	ABO*O.01.02/ABO*O.01.09	REVIEW	57	182.53	0.446	0.0	0.0	read-level	agree	REVIEW
-HG03433	barcode00	ABO*B.01/ABO*O.01.24[+c.220C>T]	PASS	46	32.8	0.375	0.0	0.0	read-level	position caller no call	REVIEW
+HG03433	barcode00	ABO*B.01/ABO*O.01.24	PASS	46	33.18	0.375	0.0	0.0	read-level	agree	PASS
 HG03436	barcode00	ABO*O.01.02/ABO*O.01.05	PASS	54	123.09	0.408	0.0	0.0	read-level	agree	PASS
 HG03464	barcode00	ABO*B.01/ABO*O.01.09	PASS	88	61.91	0.464	0.011	0.0	read-level	agree	PASS
-HG03472	barcode00	ABO*O.01.01/ABO*O.01.09	PASS	30	34.51	0.28	0.0	0.0	read-level	disagree: position OO ABO*O.01.01/ABO*O.01.01	REVIEW
+HG03472	barcode00	ABO*O.01.01/ABO*O.01.09	PASS	30	34.51	0.28	0.0	0.0	read-level	agree	PASS
 HG03478	barcode00	ABO*O.01.01/ABO*O.01.09	PASS	69	52.34	0.439	0.0	0.0	read-level	agree	PASS
 HG03514	barcode00	ABO*B.01/ABO*O.01.02	REVIEW	147	79.25	0.48	0.014	0.0	read-level	agree	REVIEW
-HG03538	barcode00	ABO*O.01.09/ABO*O.01.67	PASS	31	72.19	0.484	0.0	0.0	read-level	disagree: position OO ABO*O.01.01/ABO*O.01.01	REVIEW
+HG03538	barcode00	ABO*O.01.09/ABO*O.01.67	PASS	31	72.19	0.484	0.0	0.0	read-level	agree	PASS
 HG03575	barcode00	ABO*O.01.02/ABO*O.01.09	REVIEW	70	109.69	0.391	0.014	0.0	read-level	agree	REVIEW
 HG03583	barcode00	ABO*O.01.02/ABO*O.01.67	REVIEW	110	21.68	0.457	0.027	0.0	read-level	agree	REVIEW
 HG03603	barcode00	ABO*A1.01/ABO*O.01.02	PASS	33	20.92	0.4	0.0	0.0	read-level	agree	PASS
@@ -194,12 +194,12 @@ HG03663	barcode00	ABO*O.01.01/ABO*O.01.56	PASS	145	55.72	0.457	0.0	0.0	read-leve
 HG03667	barcode00	ABO*O.01.01/ABO*O.01.68	PASS	63	52.69	0.426	0.0	0.0	read-level	agree	PASS
 HG03680	barcode00	ABO*B.01/ABO*O.01.01	PASS	179	100.09	0.491	0.006	0.0	read-level	agree	PASS
 HG03685	barcode00	ABO*O.01.01/ABO*O.01.02	PASS	114	82.43	0.394	0.0	0.0	read-level	agree	PASS
-HG03693	barcode00	ABO*B.01/ABO*O.01.02	PASS	36	41.28	0.457	0.0	0.0	read-level	disagree: position BO ABO*B.01/ABO*O.01.01	REVIEW
-HG03694	barcode00	ABO*O.01.01/ABO*O.01.83[+c.189C>T;+c.220C>T]	PASS	80	45.91	0.456	0.0	0.0	read-level	disagree: position AO ABO*A1.01/ABO*O.01	REVIEW
+HG03693	barcode00	ABO*B.01/ABO*O.01.02	PASS	36	41.28	0.457	0.0	0.0	read-level	agree	PASS
+HG03694	barcode00	ABO*O.01.01/ABO*O.01.83[+c.189C>T;+c.220C>T]	PASS	80	45.91	0.456	0.0	0.0	read-level	agree	PASS
 HG03698	barcode00	ABO*O.01.01/ABO*O.01.75	PASS	137	84.79	0.5	0.0	0.0	read-level	agree	PASS
 HG03720	barcode00	ABO*B.01/ABO*O.01.01	PASS	49	49.7	0.405	0.0	0.0	read-level	agree	PASS
 HG03733	barcode00	ABO*A2.06/ABO*O.01.01	PASS	107	39.65	0.403	0.0	0.0	read-level	agree	PASS
-HG03743	barcode00	ABO*O.01.01/ABO*O.01.24[+c.220C>T]	PASS	60	59.24	0.5	0.0	0.0	read-level	position caller no call	REVIEW
+HG03743	barcode00	ABO*O.01.01/ABO*O.01.24	PASS	60	61.52	0.491	0.0	0.0	read-level	agree	PASS
 HG03745	barcode00	ABO*A1.01/ABO*O.01.02	PASS	96	50.66	0.494	0.01	0.0	read-level	agree	PASS
 HG03752	barcode00	ABO*O.01.02/ABO*O.01.75	PASS	53	10.13	0.359	0.057	0.0	read-level	agree	PASS
 HG03755	barcode00	ABO*O.01.01/ABO*O.01.01	PASS	69	25.56	0.0	0.0	0.0	read-level	agree	PASS
@@ -211,8 +211,8 @@ HG03788	barcode00	ABO*O.01.01/ABO*O.01.01	PASS	160	44.55	0.0	0.0	0.0	read-level	
 HG03808	barcode00	ABO*B.01/ABO*O.01.02	PASS	90	61.19	0.487	0.0	0.0	read-level	agree	PASS
 HG03815	barcode00	ABO*A1.01/ABO*O.01.01	PASS	99	35.17	0.453	0.0	0.0	read-level	agree	PASS
 HG03849	barcode00	ABO*O.01.02/ABO*O.01.02	PASS	98	44.96	0.0	0.0	0.0	read-level	agree	PASS
-HG03851	barcode00	ABO*O.01.01/ABO*O.01.56	PASS	59	28.08	0.485	0.017	0.0	read-level	disagree: position AO ABO*A1.01/ABO*O.01.56	REVIEW
-HG03866	barcode00	ABO*O.01.02/ABO*O.01.46	PASS	40	108.05	0.424	0.0	0.0	read-level	disagree: position OO ABO*O.01.01/ABO*O.01.01	REVIEW
+HG03851	barcode00	ABO*O.01.01/ABO*O.01.56	PASS	59	28.08	0.485	0.017	0.0	read-level	agree	PASS
+HG03866	barcode00	ABO*O.01.02/ABO*O.01.46	PASS	40	108.05	0.424	0.0	0.0	read-level	agree	PASS
 HG03875	barcode00	ABO*A1.01/ABO*O.01.01	PASS	81	33.44	0.414	0.0	0.0	read-level	agree	PASS
 HG03884	barcode00	ABO*A2.01/ABO*O.01.56	PASS	81	15.29	0.346	0.0	0.0	read-level	agree	PASS
 HG03887	barcode00	ABO*B.01/ABO*O.01.02	PASS	62	70.72	0.414	0.0	0.0	read-level	agree	PASS

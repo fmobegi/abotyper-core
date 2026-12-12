@@ -1,8 +1,10 @@
 name: Branch check
 
 # main only takes release merges from dev (or hotfix/* branches) of this repository.
+# Triggered by pull_request, not pull_request_target: GitHub blocks pull_request_target on public repositories
+# by default. The check only reads the branch names, so it needs no secrets or write access.
 on:
-  pull_request_target:
+  pull_request:
     branches: [main]
 
 permissions: {}

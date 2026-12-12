@@ -37,6 +37,11 @@ GENOTYPE_TABLE = {
     ("ref", "ref", "ref", "ref", "ref"): ("A", "AA", None, "aa"),
     ("ref", "alt", "ref", "alt", "ref"): ("B", "BB", "B/B", "fixed"),
     ("ref", "het", "ref", "het", "ref"): ("AB", "AB", "{a}/B", "a_allele"),
+    # c.261delG makes an allele O even when it also carries the B-defining changes (ABO*O.01.24 and related O1
+    # alleles), so these patterns need no phasing: every c.261delG copy is an O allele.
+    ("alt", "het", "ref", "het", "ref"): ("O", "OO", "O1/O1", "fixed"),    # one O1 carries the B changes
+    ("alt", "alt", "ref", "alt", "ref"): ("O", "OO", "O1/O1", "fixed"),    # both O1 alleles carry them
+    ("het", "alt", "ref", "alt", "ref"): ("B", "BO", "B/O1", "fixed"),     # the allele without c.261delG is B
 }
 
 
